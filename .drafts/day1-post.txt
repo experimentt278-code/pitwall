@@ -1,0 +1,1 @@
+Day 1: devnet's RPC faucet said no, so I ran my own validator and logged 2 entries. Each is a Solana transaction carrying the SHA-256 of a real file, so the work is checked, not claimed. Local proof, not devnet yet. Video below. @SuperteamVN @solana #WinterChallenge #RaceUpdates
