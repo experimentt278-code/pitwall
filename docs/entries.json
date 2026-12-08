@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-08T15:14:23.402Z",
+  "generatedAt": "2026-12-08T15:15:29.642Z",
   "cluster": "local",
   "wallet": "DsotWjbdHbxp1SwQPzXYec3mhi49RQpMiY6sPr1kTRua",
   "entries": [
     {
       "v": 1,
       "app": "pitwall",
-      "ts": "2026-12-08T15:14:19.135Z",
-      "title": "Day 1 - Pitwall CLI exists",
+      "ts": "2026-12-08T15:15:24.285Z",
+      "title": "Day 1 - first build entry",
       "sha256": "1dd22d820ca7afd5bad3a70e6816f60b975809464b871671f162024e23705364",
       "artifact": "pitwall.mjs",
-      "note": "post, list, verify all working against a local validator",
-      "signature": "QcLpBNy3awbS7ABJqKn8VtNMWhn76YhTAYFG9VFbyngQD9VJombRqUNGwkWCD4Z3xzdw4SqYJsLPtVGaXFi4D3Z",
+      "note": "",
+      "signature": "4nd6Aowsj1KK2NYxv2trH8Lj4MuMiG9Wp6bf2eEDe5XPeg5PjYkv8m3MzAt9UsiPqPrdM5JYgj6JApexBjTQ3K5U",
       "slot": 3,
-      "explorer": "local:QcLpBNy3awbS7ABJqKn8VtNMWhn76YhTAYFG9VFbyngQD9VJombRqUNGwkWCD4Z3xzdw4SqYJsLPtVGaXFi4D3Z"
+      "explorer": "local:4nd6Aowsj1KK2NYxv2trH8Lj4MuMiG9Wp6bf2eEDe5XPeg5PjYkv8m3MzAt9UsiPqPrdM5JYgj6JApexBjTQ3K5U"
     },
     {
       "v": 1,
       "app": "pitwall",
-      "ts": "2026-12-08T15:14:21.392Z",
-      "title": "Day 1 - public page",
-      "sha256": "249b065ef8b705a82879dec7a26db5877b11399d29eef7295740584c15a2a8b0",
-      "artifact": "index.html",
-      "note": "static page renders the exported entries",
-      "signature": "T1wpHQoKuQciv579c9431a5PDvund1zR4aPnco7nyvo7YpVRqVvJTgeNCnSSdziMVocYpchkUKwrcPduiE4UZ8m",
+      "ts": "2026-12-08T15:15:26.422Z",
+      "title": "Day 1 - the faucet said no",
+      "sha256": "1016e01fb475564a3fdbd5d3127edadc60c758ec8c97a13dd947fcad1055b2c9",
+      "artifact": null,
+      "note": "devnet RPC faucet returns 410 Gone; official faucet is rate limited; local validator used as a stand-in",
+      "signature": "216ZEW71AGeuRU7fUwJPehWRxGjmYMop6M6bBAzzti4ByPhkLxyH6xMbYxR7XAnLZpWBSu5vdBrDwrEebh6H3gEm",
       "slot": 5,
-      "explorer": "local:T1wpHQoKuQciv579c9431a5PDvund1zR4aPnco7nyvo7YpVRqVvJTgeNCnSSdziMVocYpchkUKwrcPduiE4UZ8m"
+      "explorer": "local:216ZEW71AGeuRU7fUwJPehWRxGjmYMop6M6bBAzzti4ByPhkLxyH6xMbYxR7XAnLZpWBSu5vdBrDwrEebh6H3gEm"
     }
   ]
 }
