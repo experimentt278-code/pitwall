@@ -1,0 +1,1 @@
+{ "name": "pitwall", "version": "0.1.0", "type": "module", "bin": { "pitwall": "./pitwall.mjs" }, "dependencies": { "@solana/web3.js": "^1.98.0" } }

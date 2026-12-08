@@ -1,0 +1,30 @@
+# Pitwall
+
+A build log you cannot fake. Each entry is a Solana transaction whose payload carries a SHA-256 of the real artifact (a source file, a screenshot, a diff), so anyone can check that the work behind the log actually happened.
+
+Built for Superteam Vietnam's Build Station Winter Challenge, in public, one small step at a time.
+
+## Why
+
+Build-in-public logs are easy to write and impossible to check. Pitwall anchors each update to a chain, then verifies it: hash the file you have, compare it with the hash in the transaction. If they match, the entry is what it claims to be.
+
+## Usage
+
+```bash
+npm install
+export PITWALL_RPC=http://127.0.0.1:8899        # or a devnet RPC
+pitwall post --title "Day 1 - first entry" --file pitwall.mjs
+pitwall list
+pitwall verify --sig <signature> --file pitwall.mjs
+pitwall export --out docs/entries.json
+```
+
+## Status (day 1)
+
+- `post`, `list`, `verify`, `export` work.
+- Runs against a local Solana validator for now: the devnet RPC faucet returns 410 Gone, the official faucet is rate limited and asks agents to stay away, and the proof-of-work alternative does not build on this machine.
+- Next: point it at devnet, then a page that reads the chain directly instead of a snapshot.
+
+## License
+
+MIT

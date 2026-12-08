@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitwall - build log on Solana</title>
+<style>
+:root{--bg:#0e1116;--panel:#161a21;--fg:#e6ebf0;--dim:#8b96a5;--accent:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:64px 24px 32px;max-width:860px;margin:0 auto}
+h1{font-size:44px;margin:0 0 8px;letter-spacing:-0.02em}
+.tag{color:var(--accent);font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+p.lede{color:var(--dim);max-width:640px;margin:16px 0 0}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}
+.entry{background:var(--panel);border:1px solid #20262f;border-radius:14px;padding:20px 22px;margin:14px 0}
+.entry h2{margin:0 0 10px;font-size:20px}
+.meta{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+.meta b{color:#5f6b7a;font-weight:600}
+.meta span{color:#c9d2dc;word-break:break-all}
+.badge{display:inline-block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#0e1116;background:var(--accent);padding:5px 8px;border-radius:5px;vertical-align:middle;margin-left:8px}
+footer{max-width:860px;margin:0 auto;padding:0 24px 80px;color:#5f6b7a;font-size:13px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Pitwall</div>
+  <h1>A build log you cannot fake.</h1>
+  <p class="lede">Every entry below is a Solana transaction. The hash in the entry is the SHA-256 of the real artifact, so anyone can check that the work happened.</p>
+</header>
+<main id="entries"><p class="lede">Loading entries...</p></main>
+<footer id="foot"></footer>
+<script>
+fetch('entries.json').then(r=>r.json()).then(data=>{
+  const main=document.getElementById('entries'); main.innerHTML='';
+  if(!data.entries.length){ main.innerHTML='<p class="lede">No entries yet.</p>'; }
+  data.entries.slice().reverse().forEach(e=>{
+    const d=document.createElement('article'); d.className='entry';
+    d.innerHTML=`<h2>${e.title}<span class="badge">on chain</span></h2>
+      <div class="meta">
+        <b>posted</b><span>${new Date(e.ts).toUTCString()}</span>
+        <b>sha256</b><span>${e.sha256}</span>
+        <b>artifact</b><span>${e.artifact||'(note only)'}</span>
+        <b>signature</b><span>${e.signature}</span>
+        <b>note</b><span>${e.note||''}</span>
+      </div>`;
+    main.appendChild(d);
+  });
+  document.getElementById('foot').textContent =
+    `Snapshot of ${data.entries.length} entries, generated ${new Date(data.generatedAt).toUTCString()} by pitwall export. Cluster: ${data.cluster}. Wallet: ${data.wallet}.`;
+}).catch(err=>{document.getElementById('entries').innerHTML='<p class="lede">Could not load entries.json</p>';});
+</script>
+</body>
+</html>

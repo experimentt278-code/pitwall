@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-08T15:14:23.402Z",
+  "cluster": "local",
+  "wallet": "DsotWjbdHbxp1SwQPzXYec3mhi49RQpMiY6sPr1kTRua",
+  "entries": [
+    {
+      "v": 1,
+      "app": "pitwall",
+      "ts": "2026-12-08T15:14:19.135Z",
+      "title": "Day 1 - Pitwall CLI exists",
+      "sha256": "1dd22d820ca7afd5bad3a70e6816f60b975809464b871671f162024e23705364",
+      "artifact": "pitwall.mjs",
+      "note": "post, list, verify all working against a local validator",
+      "signature": "QcLpBNy3awbS7ABJqKn8VtNMWhn76YhTAYFG9VFbyngQD9VJombRqUNGwkWCD4Z3xzdw4SqYJsLPtVGaXFi4D3Z",
+      "slot": 3,
+      "explorer": "local:QcLpBNy3awbS7ABJqKn8VtNMWhn76YhTAYFG9VFbyngQD9VJombRqUNGwkWCD4Z3xzdw4SqYJsLPtVGaXFi4D3Z"
+    },
+    {
+      "v": 1,
+      "app": "pitwall",
+      "ts": "2026-12-08T15:14:21.392Z",
+      "title": "Day 1 - public page",
+      "sha256": "249b065ef8b705a82879dec7a26db5877b11399d29eef7295740584c15a2a8b0",
+      "artifact": "index.html",
+      "note": "static page renders the exported entries",
+      "signature": "T1wpHQoKuQciv579c9431a5PDvund1zR4aPnco7nyvo7YpVRqVvJTgeNCnSSdziMVocYpchkUKwrcPduiE4UZ8m",
+      "slot": 5,
+      "explorer": "local:T1wpHQoKuQciv579c9431a5PDvund1zR4aPnco7nyvo7YpVRqVvJTgeNCnSSdziMVocYpchkUKwrcPduiE4UZ8m"
+    }
+  ]
+}
