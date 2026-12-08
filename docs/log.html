@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitwall - Race Updates log</title>
+<style>
+:root{--bg:#0e1116;--panel:#161a21;--fg:#e6ebf0;--dim:#8b96a5;--accent:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:56px 24px 24px;max-width:860px;margin:0 auto}
+h1{font-size:38px;margin:0 0 8px;letter-spacing:-0.02em}
+.tag{color:var(--accent);font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+p.lede{color:var(--dim);max-width:660px;margin:14px 0 0}
+main{max-width:860px;margin:0 auto;padding:0 24px 60px}
+h2{font-size:22px;margin:36px 0 10px}
+.entry{background:var(--panel);border:1px solid #20262f;border-radius:14px;padding:20px 22px;margin:14px 0}
+.entry h3{margin:0 0 10px;font-size:19px}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+.meta b{color:#5f6b7a;font-weight:600}
+.meta span{color:#c9d2dc}
+ul{color:#c9d2dc;padding-left:22px}
+li{margin:6px 0}
+a{color:var(--accent)}
+footer{max-width:860px;margin:0 auto;padding:0 24px 80px;color:#5f6b7a;font-size:13px}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b0e13;padding:2px 6px;border-radius:4px;color:#c9d2dc}
+pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 16px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d2dc}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Pitwall / Race Updates</div>
+  <h1>Build log, entry by entry</h1>
+  <p class="lede">The running record for Superteam Vietnam's Winter Challenge: what each update shows, where it is posted, what I got stuck on, and what another builder can take from it. <a href="./">Back to the entries</a></p>
+</header>
+<main>
+
+<h2>Updates</h2>
+
+<article class="entry">
+  <h3>Day 1 - the faucet said no, so I ran the chain myself</h3>
+  <div class="meta">
+    <b>recorded</b><span>8 Dec 2026</span>
+    <b>length</b><span>1:58, English, subtitles burned in</span>
+    <b>posted</b><span>not yet: the posting account is the blocker, this line gets the link the moment it goes live</span>
+    <b>shows</b><span>Pitwall CLI posting two entries to a local Solana validator, then reading them back and verifying one against the file on disk</span>
+    <b>takeaway</b><span>The faucet is the real gatekeeper for a new Solana builder, not the code. A local validator is a fair stand-in for building and a useless receipt for anyone else, so the log says which one it used.</span>
+  </div>
+</article>
+
+<h2>What I studied before building</h2>
+<ul>
+  <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
+  <li>The community's list of hackathon mistakes: a real problem statement carries an imperfect solution, and a working demo beats slides. Source: <a href="https://wiki.superteam.com.br/en/hackathon/common-mistakes">Superteam wiki</a>.</li>
+  <li>A creator who took first out of 280+ entries on a Superteam content bounty: the piece won on how fast it made a stranger care, not on how much it covered. Source: <a href="https://www.linkedin.com/posts/blessedohuoba_280-submissions-one-video-1st-place-activity-7502007199729098752-Bech">the winner's post</a>.</li>
+  <li>The bounty brief itself: what inspired you to build, where you got stuck, what helped you move forward, what changed and what another builder can learn.</li>
+</ul>
+
+<h2>What changed because of it</h2>
+<ul>
+  <li>Every video stays under the two minute cap. Day 1 was 2:06 when it was cut; the pauses were tightened to 1:58.</li>
+  <li>The stuck point is logged as an entry instead of being cleaned up afterwards.</li>
+  <li>Each update names the cluster it ran on, so a viewer is never told a local run was devnet.</li>
+  <li>This page exists: the brief asks for one public place listing every video, its date and its takeaway.</li>
+</ul>
+
+<h2>How to check an entry yourself</h2>
+<p class="lede">No Pitwall install needed. The entry lives in a memo instruction, so any Solana RPC will hand it back.</p>
+<pre>curl -s https://api.devnet.solana.com -X POST -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["&lt;signature&gt;",{"maxSupportedTransactionVersion":0}]}'
+# the memo data is base64 JSON: {v, app, ts, title, sha256, artifact, note}
+sha256sum the file you have and compare it with sha256 in that JSON</pre>
+
+<h2>Sessions</h2>
+<ul>
+  <li>9 Dec 2026 - Finding Problems Worth Building Onchain, Superteam Vietnam panel, online.</li>
+</ul>
+
+</main>
+<footer>
+  One entry per builder for the Race Updates bounty. Nothing here is posted anywhere until the posting account exists; the page says so rather than pretending.
+</footer>
+</body>
+</html>
