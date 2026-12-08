@@ -23,7 +23,8 @@ pitwall export --out docs/entries.json
 
 - `post`, `list`, `verify`, `export` work.
 - Runs against a local Solana validator for now: the devnet RPC faucet returns 410 Gone, the official faucet is rate limited and asks agents to stay away, and the proof-of-work alternative does not build on this machine.
-- Next: point it at devnet, then a page that reads the chain directly instead of a snapshot.
+- `docs/` is a static page showing the exported entries: https://experimentt278-code.github.io/pitwall/ It is a snapshot of a local validator run, and its footer says so. Nothing on it is devnet.
+- Next: get real devnet SOL, point the CLI at devnet, and have the page read the chain directly instead of a snapshot.
 
 ## License
 
