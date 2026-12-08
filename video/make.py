@@ -47,7 +47,10 @@ def header(d, tag, title):
     d.text((90, 112), title, font=font(BOLD, 58), fill=FG)
 
 def terminal(d, lines, top=250, left=90):
-    lh = 38; width = W - 180; height = lh * len(lines) + 60
+    # 44px title bar + one line of top padding + the text + a real bottom pad,
+    # so the last line never sits on the border (a two-line panel looked clipped).
+    lh = 38; width = W - 180
+    height = 64 + lh * len(lines) + 34
     d.rounded_rectangle([left, top, left + width, top + height], 18, fill=PANEL)
     d.rounded_rectangle([left, top, left + width, top + 44], 18, fill=(30, 35, 44))
     for i, c in enumerate([(240, 110, 110), (240, 190, 90), (61, 220, 151)]):
@@ -79,7 +82,7 @@ def render(spec, out_dir):
     scenes = []
     for i, s in enumerate(spec, start=1):
         im, d = base()
-        if s["kind"] == "terminal": header(d, s["tag"], s["title"]); terminal(d, [(t, c) for t, c in s["lines"]])
+        if s["kind"] == "terminal": header(d, s["tag"], s["title"]); terminal(d, [(t, tuple(c)) for t, c in s["lines"]])
         elif s["kind"] == "bullets": header(d, s["tag"], s["title"]); bullets(d, s["items"])
         elif s["kind"] == "card": card(d, s["big"], s.get("sub"), GREEN if s.get("green", True) else FG)
         if s.get("caption"): subtitle(d, s["caption"])
