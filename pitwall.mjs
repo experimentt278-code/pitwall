@@ -57,22 +57,44 @@ async function list(args) {
   }
 }
 
+function fmtMs(ns) { return (Number(ns) / 1e6).toFixed(1); }
+
 async function verify(args) {
-  const conn = new Connection(RPC, 'confirmed');
-  const tx = await conn.getTransaction(args.sig, { commitment: 'confirmed', maxSupportedTransactionVersion: 0 });
-  if (!tx) { console.log('transaction not found'); process.exit(1); }
-  const raw = tx.transaction.message.compiledInstructions[0]?.data;
-  const entry = JSON.parse(Buffer.from(raw).toString('utf8'));
-  console.log(`on chain entry`);
+  const t0 = process.hrtime.bigint();
+  let entry, anchor;
+  if (args.entry) {
+    const snap = JSON.parse(fs.readFileSync(args.entry, 'utf8'));
+    const idx = Number(args.index || 0);
+    entry = (snap.entries || [])[idx];
+    if (!entry) { console.log(`no entry at index ${idx} in ${args.entry}`); process.exit(1); }
+    anchor = `${path.basename(args.entry)} entry ${idx} (${snap.cluster}, exported ${snap.generatedAt})`;
+  } else if (args.hash) {
+    entry = { title: '(hash given on the command line)', sha256: String(args.hash).trim().toLowerCase() };
+    anchor = 'hash you supplied';
+  } else {
+    if (!args.sig) { console.log('usage: pitwall verify --sig <signature> --file <path>'); console.log('       pitwall verify --entry <entries.json> --index <n> --file <path>'); console.log('       pitwall verify --hash <sha256> --file <path>'); process.exit(1); }
+    const conn = new Connection(RPC, 'confirmed');
+    const tx = await conn.getTransaction(args.sig, { commitment: 'confirmed', maxSupportedTransactionVersion: 0 });
+    if (!tx) { console.log('transaction not found'); process.exit(1); }
+    const raw = tx.transaction.message.compiledInstructions[0]?.data;
+    entry = JSON.parse(Buffer.from(raw).toString('utf8'));
+    anchor = `${args.sig.slice(0, 20)}... on ${CLUSTER}`;
+  }
+  console.log('pitwall verify');
+  console.log(`  anchor     ${anchor}`);
   console.log(`  title      ${entry.title}`);
-  console.log(`  sha256     ${entry.sha256}`);
-  console.log(`  posted     ${entry.ts}`);
+  console.log(`  anchored   ${entry.sha256}`);
+  let ok = null;
   if (args.file) {
     const local = sha256(fs.readFileSync(args.file));
-    console.log(`  local file ${args.file}`);
-    console.log(`  local hash ${local}`);
-    console.log(`  MATCH      ${local === entry.sha256 ? 'yes - file is the one that was anchored' : 'NO - file differs from the anchored hash'}`);
+    ok = local === entry.sha256;
+    console.log(`  file       ${args.file}`);
+    console.log(`  sha256     ${local}`);
   }
+  const ms = fmtMs(process.hrtime.bigint() - t0);
+  console.log(`  result     ${ok === null ? 'hash only, no file given' : ok ? 'MATCH - this file is the one that was anchored' : 'NO MATCH - this file differs from the anchored hash'}`);
+  console.log(`  checked in ${ms} ms`);
+  if (ok === false) process.exitCode = 2;
 }
 
 async function exportJson(args) {
