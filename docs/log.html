@@ -80,7 +80,7 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
     <b>shows</b><span>The check catching a deliberately altered file. A copy of the day-1 file with exactly one byte changed, offset 2746, 0x73 to 0x41, comes back NO MATCH with exit code 2, while the untouched day-1 file matches the anchored hash 1dd22d82.</span>
     <b>numbers</b><span>4.3 ms and 4.2 ms each measure the whole verify command end to end, timed by the tool itself with process.hrtime.bigint() around the full check: read the anchor out of docs/entries.json, SHA-256 the file, compare. 4.3 ms is the day-1 file matching; 4.2 ms is the altered copy failing.</span>
     <b>takeaway</b><span>A check that costs milliseconds is cheap enough to run every time, and the same command that confirms a good file catches a broken one.</span>
-    <b>changed</b><span>The verify command gained --entry and --hash modes and now prints how long the check took (commit e8e830d, in the working clone; not yet pushed to the public repo).</span>
+    <b>changed</b><span>The verify command gained --entry and --hash modes and now prints how long the check took (commit 712d32c).</span>
   </div>
 </article>
 
