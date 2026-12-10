@@ -45,6 +45,42 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
     <b>posted</b><span>8 Dec 2026, 10:28 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2130399162462032026">@MoSobhy225830</a></span>
     <b>shows</b><span>Pitwall CLI posting two entries to a local Solana validator, then reading them back and verifying one against the file on disk</span>
     <b>takeaway</b><span>The faucet is the real gatekeeper for a new Solana builder, not the code. A local validator is a fair stand-in for building and a useless receipt for anyone else, so the log says which one it used.</span>
+    <b>changed</b><span>The stuck point is logged as its own entry instead of being cleaned up afterwards, and every entry prints the cluster it ran on.</span>
+  </div>
+</article>
+
+<article class="entry">
+  <h3>Day 2 - a session gave a test, and my page failed it</h3>
+  <div class="meta">
+    <b>recorded</b><span>9 Dec 2026</span>
+    <b>length</b><span>1:26, English, subtitles burned in</span>
+    <b>posted</b><span>9 Dec 2026, 4:19 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2130668777406656868">@MoSobhy225830</a></span>
+    <b>shows</b><span>The test the session gave the project, applied to the page: the headline and the badge print the cluster, grey on a local validator and green only on devnet, and where the page still fails that test.</span>
+    <b>takeaway</b><span>Name the cheapest check a stranger can actually run. If the answer is "trust me", the claim is not evidence yet. A badge that prints the cluster costs an afternoon and turns a vague claim into a testable one.</span>
+    <b>changed</b><span>The badge and the headline already carried the cluster before the session (fbb5651, 3ebe94f); the session is what made that the claim the page is built around. After it: a devnet address line under the lede (15fe79d) and the phone-width header fixes (d0fc636, 2d8b320).</span>
+  </div>
+</article>
+
+<article class="entry">
+  <h3>Day 3 - the proof check a stranger can run</h3>
+  <div class="meta">
+    <b>posted</b><span>10 Dec 2026, 5:35 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2131050289893724499">@MoSobhy225830</a></span>
+    <b>format</b><span>Image post, not a video: the check itself, as one block.</span>
+    <b>shows</b><span>The exact RPC call that returns an entry and the sha256 comparison that proves the artifact, with the note that the entries ran on a local validator and that the log prints which cluster.</span>
+    <b>takeaway</b><span>If checking your proof needs your tool, it is not proof yet. The check has to be one command a stranger can run without installing anything.</span>
+    <b>changed</b><span>No code change. What changed is where the check sits: it is now the first thing a post shows, instead of a section further down this page.</span>
+  </div>
+</article>
+
+<article class="entry">
+  <h3>Day 4 - the check catches a file I broke on purpose</h3>
+  <div class="meta">
+    <b>posted</b><span>10 Dec 2026, 6:10 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2131059071776120860">@MoSobhy225830</a>, with the caveat as a reply at 6:11 PM: <a href="https://x.com/MoSobhy225830/status/2131059200067604795">reply</a></span>
+    <b>format</b><span>Text only. No video and no image for Day 4.</span>
+    <b>shows</b><span>The check catching a deliberately altered file. A copy of the day-1 file with exactly one byte changed, offset 2746, 0x73 to 0x41, comes back NO MATCH with exit code 2, while the untouched day-1 file matches the anchored hash 1dd22d82.</span>
+    <b>numbers</b><span>4.3 ms and 4.2 ms each measure the whole verify command end to end, timed by the tool itself with process.hrtime.bigint() around the full check: read the anchor out of docs/entries.json, SHA-256 the file, compare. 4.3 ms is the day-1 file matching; 4.2 ms is the altered copy failing.</span>
+    <b>takeaway</b><span>A check that costs milliseconds is cheap enough to run every time, and the same command that confirms a good file catches a broken one.</span>
+    <b>changed</b><span>The verify command gained --entry and --hash modes and now prints how long the check took (commit e8e830d, in the working clone; not yet pushed to the public repo).</span>
   </div>
 </article>
 
@@ -73,8 +109,8 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 
 <h2>Sessions</h2>
 <ul>
-  <li>Attended so far: none. Day 1 was built before the first workshop.</li>
-  <li>Next: 9 Dec 2026 - Finding Problems Worth Building Onchain, Superteam Vietnam panel, online.</li>
+  <li>9 Dec 2026 - <em>Finding Problems Worth Building Onchain</em>, Superteam Vietnam, online. Speakers Dr. Minh Nguyen (RMIT University) and Dr. Phuc Thai (Head of Research, Sky Mavis). Reviewed from the session replay, not attended live. What it changed: the test the page was put through in Day 2 - name the person who pays the verification toll, and make their check the cheapest thing on the page.</li>
+  <li>Next: 15 Dec 2026 - Privacy on Solana with Helius, online (registered).</li>
 </ul>
 
 </main>
