@@ -124,7 +124,9 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
 </ul>
 
 <h2>How to check an entry yourself</h2>
-<p class="lede">No Pitwall install needed. The entry lives in a memo instruction, so any Solana RPC will hand it back.</p>
+<p class="lede">No install needed, and two routes, only one of which works for every entry so far.</p>
+<p class="lede">The hash route works today: <a href="verify.html">open the verify page</a>, drop the file in, and compare the result with the sha256 printed in the entry. The entries page links each entry straight to that page with its hash already filled in.</p>
+<p class="lede">The RPC route needs an entry that lives on a public cluster. The call below reads a transaction back from devnet, and every entry on this page so far ran on a local validator, so a public RPC has nothing to return for these signatures yet. It will work the day an entry is anchored on devnet.</p>
 <pre>curl -s https://api.devnet.solana.com -X POST -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"getTransaction","params":["&lt;signature&gt;",{"maxSupportedTransactionVersion":0}]}'
 # the memo data is base64 JSON: {v, app, ts, title, sha256, artifact, note}
