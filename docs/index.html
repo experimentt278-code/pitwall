@@ -58,6 +58,7 @@ fetch('entries.json').then(r=>r.json()).then(data=>{
       <div class="meta">
         <b>posted</b><span>${new Date(e.ts).toUTCString()}</span>
         <b>sha256</b><span>${e.sha256}</span>
+        <b>check</b><span><a href="verify.html?hash=${e.sha256}">open the verify page with this hash</a> - drop the file in, it prints MATCH or NO MATCH in the browser</span>
         <b>artifact</b><span>${e.artifact||'(note only)'}</span>
         <b>signature</b><span>${e.signature}</span>
         <b>note</b><span>${e.note||''}</span>
