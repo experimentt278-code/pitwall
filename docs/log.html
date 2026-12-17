@@ -118,6 +118,17 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 8 - pinned to a branch, not a commit</h3>
+  <div class="meta">
+    <b>posted</b><span>17 Dec 2026, 3:08 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2133549826465796360">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:23, subtitles burned in, no narration.</span>
+    <b>shows</b><span>The bug named technically: the verification was pinned to a branch, so the path moved while the anchor did not. The check caught a one-byte change in 4.2 ms, then read NO MATCH on a sound entry because pitwall.mjs had moved, 8a24845b against the Day 1 anchor 1dd22d82. The fix: every entry links the exact commit it hashed, so 332c5ee returns 1dd22d82 again.</span>
+    <b>takeaway</b><span>The check did not get faster. It got answerable. A reference that can move is not a reference.</span>
+    <b>changed</b><span>Commit 02542d8 carries the pinned-artifact links; this update is the account of the bug behind them, not a new feature.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
