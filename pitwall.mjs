@@ -97,6 +97,49 @@ async function verify(args) {
   if (ok === false) process.exitCode = 2;
 }
 
+async function verifyAll(args) {
+  const t0 = process.hrtime.bigint();
+  const snapPath = args.entry || 'docs/entries.json';
+  const pinsPath = args.pins || 'docs/pins.json';
+  const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+  const pins = JSON.parse(fs.readFileSync(pinsPath, 'utf8'));
+  const entries = snap.entries || [];
+  console.log('pitwall verify-all');
+  console.log(`  snapshot   ${snapPath} (${snap.cluster}, exported ${snap.generatedAt})`);
+  console.log(`  entries    ${entries.length}`);
+  let ok = 0, bad = 0, skipped = 0;
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    const pin = pins[e.sha256];
+    if (!e.artifact || !pin) {
+      skipped++;
+      console.log(`  ${i + 1}/${entries.length}  SKIP      ${e.title} (${!e.artifact ? 'note only, no artifact' : 'no pinned commit'})`);
+      continue;
+    }
+    const url = `https://raw.githubusercontent.com/${pin.repo}/${pin.commit}/${pin.artifact || e.artifact}`;
+    const t1 = process.hrtime.bigint();
+    let buf;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      buf = Buffer.from(await r.arrayBuffer());
+    } catch (err) {
+      bad++;
+      console.log(`  ${i + 1}/${entries.length}  ERROR     ${e.title} - ${err.message}`);
+      continue;
+    }
+    const h = sha256(buf);
+    const ms = fmtMs(process.hrtime.bigint() - t1);
+    const match = h === e.sha256;
+    if (match) ok++; else bad++;
+    console.log(`  ${i + 1}/${entries.length}  ${match ? 'MATCH   ' : 'NO MATCH'}  ${e.title}  @${pin.commit}  ${h.slice(0, 12)}...  ${ms} ms`);
+  }
+  const ms = fmtMs(process.hrtime.bigint() - t0);
+  console.log(`  result     ${ok} match, ${bad} failed, ${skipped} skipped`);
+  console.log(`  checked in ${ms} ms`);
+  if (bad) process.exitCode = 2;
+}
+
 async function exportJson(args) {
   const conn = new Connection(RPC, 'confirmed');
   const kp = loadKey();
@@ -126,5 +169,6 @@ for (let i = 0; i < rest.length; i++) {
 if (cmd === 'post') await post(args);
 else if (cmd === 'list') await list(args);
 else if (cmd === 'verify') await verify(args);
+else if (cmd === 'verify-all') await verifyAll(args);
 else if (cmd === 'export') await exportJson(args);
-else { console.log('usage: pitwall post|list|verify [options]'); process.exit(1); }
+else { console.log('usage: pitwall post|list|verify|verify-all|export [options]'); process.exit(1); }
