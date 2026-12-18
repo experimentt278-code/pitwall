@@ -129,6 +129,17 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 9 - one command, every entry</h3>
+  <div class="meta">
+    <b>posted</b><span>19 Dec 2026, 12:02 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2134046643276419087">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:13, subtitles burned in, no narration.</span>
+    <b>shows</b><span>The whole log checked by one command. <code>pitwall verify-all</code> reads the exported entries and a pin map, downloads each artifact at the exact commit its anchor hashed, re-hashes it, and prints MATCH or NO MATCH per entry with a total time: cold run 207.4 ms for both entries, warm runs 78.9, 79.5 and 77.4 ms. Then the pin is moved to a commit where the file differs: NO MATCH, exit 2, 210.2 ms.</span>
+    <b>takeaway</b><span>A check that cannot fail is not a check. The command earns its number by failing once on purpose.</span>
+    <b>changed</b><span>Commit 2cd2681: <code>verify-all</code> in pitwall.mjs, and docs/pins.json mapping each anchor hash to its repository, commit and artifact.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -147,6 +158,7 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
 
 <h2>How to check an entry yourself</h2>
 <p class="lede">No install needed, and two routes, only one of which works for every entry so far.</p>
+<p class="lede">The batch route needs a clone: <code>node pitwall.mjs verify-all</code> checks every entry in the log in one command, downloads each artifact at the commit its anchor hashed, and exits non-zero if any entry fails. It takes about 0.2 s cold and under 0.1 s warm for the two entries here.</p>
 <p class="lede">The hash route works today: <a href="verify.html">open the verify page</a>, drop the file in, and compare the result with the sha256 printed in the entry. The entries page links each entry straight to that page with its hash already filled in.</p>
 <p class="lede">The RPC route needs an entry that lives on a public cluster. The call below reads a transaction back from devnet, and every entry on this page so far ran on a local validator, so a public RPC has nothing to return for these signatures yet. It will work the day an entry is anchored on devnet.</p>
 <pre>curl -s https://api.devnet.solana.com -X POST -H 'Content-Type: application/json' \
