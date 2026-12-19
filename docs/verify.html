@@ -81,6 +81,18 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 80px;color:#5f6b7a;font-size
     </div>
   </section>
 
+  <section class="panel" id="batchPanel">
+    <h2 style="margin-top:0">Check every entry at once</h2>
+    <p class="lede">Same check, run over the whole log. For each entry this page downloads the artifact at the exact commit that entry's anchor hashed, hashes it here in your browser, and compares. The files are fetched from GitHub, never uploaded, and there is still no backend.</p>
+    <button id="checkAll">Check all entries</button>
+    <div class="result" id="batchResult" aria-live="polite">
+      <p class="verdict idle" id="batchVerdict">Not run yet</p>
+      <div class="meta" id="batchMeta" style="grid-template-columns:1fr">
+        <span id="batchLines" style="white-space:pre-wrap"></span>
+      </div>
+    </div>
+  </section>
+
   <h2>What this proves, and what it does not</h2>
   <ul>
     <li>It proves the file you are holding is byte for byte the file whose hash is in the entry. One changed byte and the verdict flips.</li>
@@ -92,7 +104,7 @@ footer{max-width:860px;margin:0 auto;padding:0 24px 80px;color:#5f6b7a;font-size
   <p class="lede">If you would rather not trust a web page, the CLI does the identical check on your own machine:</p>
 <pre>sha256sum yourfile.zip
 node pitwall.mjs verify --hash &lt;anchored hash&gt; --file yourfile.zip</pre>
-  <p class="lede">A match prints MATCH and exits 0. A changed file prints NO MATCH and exits 2.</p>
+  <p class="lede">A match prints MATCH and exits 0. A changed file prints NO MATCH and exits 2. The same command with <code>verify-all</code> checks every entry in one pass, and the button above does it with no install at all.</p>
 
   <p class="lede"><a href="./">Back to the entries</a> &middot; <a href="log.html">Race Updates log</a></p>
 </main>
@@ -187,6 +199,57 @@ node pitwall.mjs verify --hash &lt;anchored hash&gt; --file yourfile.zip</pre>
 
   if(fileInput.files&&fileInput.files.length){ handle(fileInput.files[0]); }
   checkBtn.disabled=false;
+
+  var checkAllBtn=document.getElementById('checkAll');
+  var batchVerdict=document.getElementById('batchVerdict');
+  var batchLines=document.getElementById('batchLines');
+
+  async function checkAll(){
+    if(!window.crypto||!window.crypto.subtle){ batchVerdict.textContent='This browser will not hash on an insecure page'; batchVerdict.className='verdict nomatch'; return; }
+    var t0=performance.now();
+    checkAllBtn.disabled=true;
+    batchVerdict.textContent='Checking every entry';
+    batchVerdict.className='verdict idle';
+    batchLines.textContent='';
+    var out=[], matched=0, failed=0, skipped=0;
+    try{
+      var pair=await Promise.all([fetch('./entries.json',{cache:'no-store'}), fetch('./pins.json',{cache:'no-store'})]);
+      var entries=await pair[0].json();
+      var pins=await pair[1].json();
+      var list=entries.entries||[];
+      for(var i=0;i<list.length;i++){
+        var e=list[i], pin=pins[e.sha256];
+        if(!pin){
+          skipped++;
+          out.push((i+1)+'/'+list.length+'  SKIP      '+e.title+'  (no artifact pinned)');
+          batchLines.textContent=out.join('\n');
+          continue;
+        }
+        var url='https://raw.githubusercontent.com/'+pin.repo+'/'+pin.commit+'/'+pin.artifact;
+        var res=await fetch(url,{cache:'no-store'});
+        if(!res.ok){ throw new Error('could not fetch '+url+' ('+res.status+')'); }
+        var buf=await res.arrayBuffer();
+        var got=hex(await crypto.subtle.digest('SHA-256',buf));
+        var ok=got===String(e.sha256).toLowerCase();
+        if(ok){ matched++; } else { failed++; }
+        out.push((i+1)+'/'+list.length+'  '+(ok?'MATCH    ':'NO MATCH ')+e.title+'  @'+pin.commit+'  '+got.slice(0,12)+'...');
+        batchLines.textContent=out.join('\n');
+      }
+      var total=performance.now()-t0;
+      out.push('result     '+matched+' match, '+failed+' failed, '+skipped+' skipped');
+      out.push('checked in '+total.toFixed(1)+' ms');
+      batchLines.textContent=out.join('\n');
+      batchVerdict.textContent = failed ? 'NO MATCH' : 'MATCH';
+      batchVerdict.className='verdict '+(failed?'nomatch':'match');
+    }catch(err){
+      batchVerdict.textContent='Could not finish the check';
+      batchVerdict.className='verdict nomatch';
+      out.push(String(err&&err.message?err.message:err));
+      batchLines.textContent=out.join('\n');
+    }
+    checkAllBtn.disabled=false;
+  }
+  checkAllBtn.addEventListener('click',checkAll);
 })();
 </script>
 </body>
