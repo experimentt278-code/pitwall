@@ -140,6 +140,17 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 10 - the check costs the reader nothing</h3>
+  <div class="meta">
+    <b>posted</b><span>19 Dec 2026, Cairo on X: <a href="https://x.com/MoSobhy225830">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, under two minutes, subtitles burned in, no narration.</span>
+    <b>shows</b><span>The same check with the install removed. <code>verify.html</code> now reads the exported entries and the pin map, downloads each artifact at the exact commit its anchor hashed, hashes it in the browser, and prints MATCH or NO MATCH per entry with a total time: 110.3 ms on the first run, 40.4 and 43.5 ms after that, 1 match, 0 failed, 1 skipped. No clone, no npm, no account.</span>
+    <b>takeaway</b><span>The toll on yesterday's check was the install, not the hashing. If the only thing between a reader and the proof is a toolchain, the proof is still priced too high.</span>
+    <b>changed</b><span>Commit 0673ee0: the batch check in the verify page. It reads the same docs/pins.json the CLI uses, so the two cannot drift apart.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -158,6 +169,7 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
 
 <h2>How to check an entry yourself</h2>
 <p class="lede">No install needed, and two routes, only one of which works for every entry so far.</p>
+<p class="lede">The browser route needs nothing at all: <a href="verify.html">open the verify page</a> and press "Check all entries". It downloads each artifact at the commit its anchor hashed, hashes it in the page, and prints MATCH or NO MATCH per entry with a total time (110.3 ms on the first run, 40.4 and 43.5 ms after that).</p>
 <p class="lede">The batch route needs a clone: <code>node pitwall.mjs verify-all</code> checks every entry in the log in one command, downloads each artifact at the commit its anchor hashed, and exits non-zero if any entry fails. It takes about 0.2 s cold and under 0.1 s warm for the two entries here.</p>
 <p class="lede">The hash route works today: <a href="verify.html">open the verify page</a>, drop the file in, and compare the result with the sha256 printed in the entry. The entries page links each entry straight to that page with its hash already filled in.</p>
 <p class="lede">The RPC route needs an entry that lives on a public cluster. The call below reads a transaction back from devnet, and every entry on this page so far ran on a local validator, so a public RPC has nothing to return for these signatures yet. It will work the day an entry is anchored on devnet.</p>

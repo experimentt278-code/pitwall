@@ -28,6 +28,7 @@ pitwall verify --sig <signature> --file <path>              # read the entry bac
 pitwall verify --entry entries.json --index 0 --file <path> # read it from the exported log
 pitwall verify --hash <sha256> --file <path>                # compare against a hash printed anywhere
 pitwall verify-all                                          # every entry, at the commit it hashed
+# or in a browser, with no install: docs/verify.html, button "Check all entries"
 ```
 
 The check is a SHA-256 of the file against the anchored hash. Change one byte and it stops matching.
