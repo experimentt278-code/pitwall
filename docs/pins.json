@@ -3,5 +3,31 @@
     "repo": "experimentt278-code/pitwall",
     "commit": "332c5ee",
     "artifact": "pitwall.mjs"
+  },
+  "files": {
+    "pitwall.mjs@332c5ee": {
+      "sha256": "1dd22d820ca7afd5bad3a70e6816f60b975809464b871671f162024e23705364",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "332c5ee",
+      "artifact": "pitwall.mjs",
+      "kind": "anchored",
+      "note": "Day 1 entry anchors this hash"
+    },
+    "pitwall.mjs@2cd2681": {
+      "sha256": "1d8294a4e079e84c87c6a81bc4ccc4cbc1e97b2a4fd25cf4c1df15968a547e42",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "2cd2681",
+      "artifact": "pitwall.mjs",
+      "kind": "published",
+      "note": "verify-all added; hash recorded at publication, not anchored"
+    },
+    "docs/verify.html@0673ee0": {
+      "sha256": "419f9616560282b61c976c5a21156289c5af1ee35b10bd95b9460d4bf776e087",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "0673ee0",
+      "artifact": "docs/verify.html",
+      "kind": "published",
+      "note": "browser batch check; hash recorded at publication, not anchored"
+    }
   }
 }
