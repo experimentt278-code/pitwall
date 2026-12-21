@@ -134,10 +134,39 @@ async function verifyAll(args) {
     if (match) ok++; else bad++;
     console.log(`  ${i + 1}/${entries.length}  ${match ? 'MATCH   ' : 'NO MATCH'}  ${e.title}  @${pin.commit}  ${h.slice(0, 12)}...  ${ms} ms`);
   }
+  const files = pins.files || {};
+  const fileKeys = Object.keys(files);
+  let fok = 0, fbad = 0;
+  if (fileKeys.length) {
+    console.log(`  files      ${fileKeys.length} (versions the log names)`);
+    for (let i = 0; i < fileKeys.length; i++) {
+      const key = fileKeys[i];
+      const rec = files[key];
+      const url = `https://raw.githubusercontent.com/${rec.repo}/${rec.commit}/${rec.artifact}`;
+      const t1 = process.hrtime.bigint();
+      let buf;
+      try {
+        const r = await fetch(url);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        buf = Buffer.from(await r.arrayBuffer());
+      } catch (err) {
+        fbad++;
+        console.log(`  ${i + 1}/${fileKeys.length}  ERROR     ${key} - ${err.message}`);
+        continue;
+      }
+      const h = sha256(buf);
+      const fms = fmtMs(process.hrtime.bigint() - t1);
+      const match = h === rec.sha256;
+      if (match) fok++; else fbad++;
+      console.log(`  ${i + 1}/${fileKeys.length}  ${match ? 'MATCH   ' : 'NO MATCH'}  ${key}  ${h.slice(0, 12)}...  ${fms} ms`);
+    }
+  }
   const ms = fmtMs(process.hrtime.bigint() - t0);
-  console.log(`  result     ${ok} match, ${bad} failed, ${skipped} skipped`);
+  const totalOk = ok + fok, totalBad = bad + fbad;
+  console.log(`  result     ${totalOk} match, ${totalBad} failed, ${skipped} skipped`);
+  if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
   console.log(`  checked in ${ms} ms`);
-  if (bad) process.exitCode = 2;
+  if (totalBad) process.exitCode = 2;
 }
 
 async function exportJson(args) {
