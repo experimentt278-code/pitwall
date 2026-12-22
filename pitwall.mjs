@@ -97,75 +97,121 @@ async function verify(args) {
   if (ok === false) process.exitCode = 2;
 }
 
+async function checkUrl(url, expect) {
+  const t1 = process.hrtime.bigint();
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const buf = Buffer.from(await r.arrayBuffer());
+    const h = sha256(buf);
+    return { ok: h === expect, hash: h, ms: fmtMs(process.hrtime.bigint() - t1), err: null };
+  } catch (err) {
+    return { ok: false, hash: null, ms: fmtMs(process.hrtime.bigint() - t1), err: err.message };
+  }
+}
+
+async function pool(jobs, limit) {
+  const out = new Array(jobs.length);
+  let next = 0;
+  const workers = new Array(Math.max(1, Math.min(limit, jobs.length))).fill(0).map(async () => {
+    while (true) {
+      const i = next++;
+      if (i >= jobs.length) return;
+      out[i] = await jobs[i]();
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
 async function verifyAll(args) {
   const t0 = process.hrtime.bigint();
   const snapPath = args.entry || 'docs/entries.json';
   const pinsPath = args.pins || 'docs/pins.json';
+  const conc = Number(args.concurrency || 4);
   const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
   const pins = JSON.parse(fs.readFileSync(pinsPath, 'utf8'));
   const entries = snap.entries || [];
+  const files = pins.files || {};
+
+  if (args.bench) {
+    const n = Number(args.bench);
+    const src = [];
+    for (const e of entries) {
+      const pin = pins[e.sha256];
+      if (e.artifact && pin) src.push({ url: `https://raw.githubusercontent.com/${pin.repo}/${pin.commit}/${pin.artifact || e.artifact}`, sha: e.sha256 });
+    }
+    for (const key of Object.keys(files)) {
+      const rec = files[key];
+      src.push({ url: `https://raw.githubusercontent.com/${rec.repo}/${rec.commit}/${rec.artifact}`, sha: rec.sha256 });
+    }
+    if (!src.length) { console.log('nothing pinned to bench against'); return; }
+    const jobs = [];
+    for (let i = 0; i < n; i++) {
+      const item = src[i % src.length];
+      jobs.push(() => checkUrl(item.url, item.sha));
+    }
+    console.log(`pitwall verify-all --bench ${n}`);
+    console.log(`  note       synthetic: ${n} checks drawn from the ${src.length} real pins, so this times the reader's fetch cost, not ${n} distinct anchors`);
+    for (const limit of [1, conc]) {
+      const b0 = process.hrtime.bigint();
+      const res = await pool(jobs, limit);
+      const total = fmtMs(process.hrtime.bigint() - b0);
+      const ok = res.filter(r => r.ok).length;
+      const bad = res.length - ok;
+      console.log(`  ${String(limit).padStart(2)} in flight  ${ok} match, ${bad} failed  ${total} ms  (${(Number(total) / res.length).toFixed(1)} ms per check)`);
+    }
+    return;
+  }
+
   console.log('pitwall verify-all');
   console.log(`  snapshot   ${snapPath} (${snap.cluster}, exported ${snap.generatedAt})`);
   console.log(`  entries    ${entries.length}`);
-  let ok = 0, bad = 0, skipped = 0;
+  const jobs = [];
+  const labels = [];
+  let skipped = 0;
   for (let i = 0; i < entries.length; i++) {
     const e = entries[i];
     const pin = pins[e.sha256];
     if (!e.artifact || !pin) {
       skipped++;
-      console.log(`  ${i + 1}/${entries.length}  SKIP      ${e.title} (${!e.artifact ? 'note only, no artifact' : 'no pinned commit'})`);
+      labels.push(`  ${i + 1}/${entries.length}  SKIP      ${e.title} (${!e.artifact ? 'note only, no artifact' : 'no pinned commit'})`);
+      jobs.push(null);
       continue;
     }
+    labels.push(null);
     const url = `https://raw.githubusercontent.com/${pin.repo}/${pin.commit}/${pin.artifact || e.artifact}`;
-    const t1 = process.hrtime.bigint();
-    let buf;
-    try {
-      const r = await fetch(url);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      buf = Buffer.from(await r.arrayBuffer());
-    } catch (err) {
-      bad++;
-      console.log(`  ${i + 1}/${entries.length}  ERROR     ${e.title} - ${err.message}`);
+    jobs.push({ kind: 'entry', label: `${e.title}  @${pin.commit}`, url, sha: e.sha256, idx: i });
+  }
+  const fileKeys = Object.keys(files);
+  const fileStart = jobs.length;
+  for (const key of fileKeys) {
+    const rec = files[key];
+    jobs.push({ kind: 'file', label: key, url: `https://raw.githubusercontent.com/${rec.repo}/${rec.commit}/${rec.artifact}`, sha: rec.sha256 });
+  }
+  const runnable = jobs.map(j => j ? (() => checkUrl(j.url, j.sha)) : null);
+  const results = await pool(runnable.filter(Boolean), conc);
+  let ri = 0, ok = 0, bad = 0, fok = 0, fbad = 0;
+  for (let i = 0; i < jobs.length; i++) {
+    if (i === fileStart && fileKeys.length) console.log(`  files      ${fileKeys.length} (versions the log names)`);
+    if (labels[i] !== null && labels[i] !== undefined) { console.log(labels[i]); continue; }
+    const job = jobs[i];
+    const r = results[ri++];
+    if (!r) continue;
+    const tag = i < fileStart ? `${i + 1}/${entries.length}` : `${i - fileStart + 1}/${fileKeys.length}`;
+    if (r.err) {
+      if (job.kind === 'entry') bad++; else fbad++;
+      console.log(`  ${tag}  ERROR     ${job.label} - ${r.err}`);
       continue;
     }
-    const h = sha256(buf);
-    const ms = fmtMs(process.hrtime.bigint() - t1);
-    const match = h === e.sha256;
-    if (match) ok++; else bad++;
-    console.log(`  ${i + 1}/${entries.length}  ${match ? 'MATCH   ' : 'NO MATCH'}  ${e.title}  @${pin.commit}  ${h.slice(0, 12)}...  ${ms} ms`);
-  }
-  const files = pins.files || {};
-  const fileKeys = Object.keys(files);
-  let fok = 0, fbad = 0;
-  if (fileKeys.length) {
-    console.log(`  files      ${fileKeys.length} (versions the log names)`);
-    for (let i = 0; i < fileKeys.length; i++) {
-      const key = fileKeys[i];
-      const rec = files[key];
-      const url = `https://raw.githubusercontent.com/${rec.repo}/${rec.commit}/${rec.artifact}`;
-      const t1 = process.hrtime.bigint();
-      let buf;
-      try {
-        const r = await fetch(url);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        buf = Buffer.from(await r.arrayBuffer());
-      } catch (err) {
-        fbad++;
-        console.log(`  ${i + 1}/${fileKeys.length}  ERROR     ${key} - ${err.message}`);
-        continue;
-      }
-      const h = sha256(buf);
-      const fms = fmtMs(process.hrtime.bigint() - t1);
-      const match = h === rec.sha256;
-      if (match) fok++; else fbad++;
-      console.log(`  ${i + 1}/${fileKeys.length}  ${match ? 'MATCH   ' : 'NO MATCH'}  ${key}  ${h.slice(0, 12)}...  ${fms} ms`);
-    }
+    if (r.ok) { if (job.kind === 'entry') ok++; else fok++; } else { if (job.kind === 'entry') bad++; else fbad++; }
+    console.log(`  ${tag}  ${r.ok ? 'MATCH   ' : 'NO MATCH'}  ${job.label}  ${r.hash.slice(0, 12)}...  ${r.ms} ms`);
   }
   const ms = fmtMs(process.hrtime.bigint() - t0);
   const totalOk = ok + fok, totalBad = bad + fbad;
   console.log(`  result     ${totalOk} match, ${totalBad} failed, ${skipped} skipped`);
   if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
-  console.log(`  checked in ${ms} ms`);
+  console.log(`  checked in ${ms} ms at ${conc} in flight`);
   if (totalBad) process.exitCode = 2;
 }
 
