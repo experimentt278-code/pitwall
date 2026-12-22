@@ -170,6 +170,28 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 12 - the pin map has two runners</h3>
+  <div class="meta">
+    <b>posted</b><span>22 Dec 2026, 4:19 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2135379608371405066">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:12, subtitles burned in, no narration.</span>
+    <b>shows</b><span>The check running from the CLI as well as the page, from the same pins: 4 checks (1 anchored entry, 3 published files), all MATCH, median 88.6 ms over seven runs, range 79.8 to 114.3 ms. Then a recorded hash edited on purpose: 1 failed, exit 2.</span>
+    <b>takeaway</b><span>A proof you can only run by hand is a proof that stops being run. Put it where the work already happens, with an exit code a script can read.</span>
+    <b>changed</b><span>Commit 3906099: verify-all checks the published file versions too, from the same docs/pins.json the page uses.</span>
+  </div>
+</article>
+
+<article class="entry">
+  <h3>Day 13 - what happens at four hundred entries</h3>
+  <div class="meta">
+    <b>posted</b><span>22 Dec 2026, 4:21 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2135380291552510355">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:11, subtitles burned in, no narration.</span>
+    <b>shows</b><span>400 checks drawn from the four real pins, run three ways: 3,635 ms one at a time (9.1 ms per check), 990 ms four at a time, 502 ms sixteen at a time, 0 failed. The bench labels itself synthetic, because it times the reader's fetches rather than 400 distinct anchors.</span>
+    <b>takeaway</b><span>The chain is not what gets expensive as a log grows; one file fetch per entry is. Fix the fetches before worrying about the chain.</span>
+    <b>changed</b><span>Commit a1493ba: checks run four at a time by default, --concurrency tunes it, and --bench N sizes a log before it exists.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
