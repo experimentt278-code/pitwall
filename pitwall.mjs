@@ -189,7 +189,23 @@ async function verifyAll(args) {
     const rec = files[key];
     jobs.push({ kind: 'file', label: key, url: `https://raw.githubusercontent.com/${rec.repo}/${rec.commit}/${rec.artifact}`, sha: rec.sha256 });
   }
-  const runnable = jobs.map(j => j ? (() => checkUrl(j.url, j.sha)) : null);
+  const cachePath = args.cache || '.pitwall-cache.json';
+  const maxAgeMs = Number(args['max-age'] || 24) * 3600 * 1000;
+  let cache = {};
+  try { cache = JSON.parse(fs.readFileSync(cachePath, 'utf8')); } catch {}
+  const now = Date.now();
+  const keyOf = (job) => job.kind === 'entry' ? `entry:${job.sha}` : `file:${job.label}`;
+  let cachedCount = 0;
+  const runnable = jobs.map(j => {
+    if (!j) return null;
+    const c = cache[keyOf(j)];
+    if (c && c.sha === j.sha && (now - c.at) < maxAgeMs) {
+      cachedCount++;
+      j.cached = true;
+      return () => Promise.resolve({ ok: true, cached: true, hash: j.sha, ms: '0.0', err: null });
+    }
+    return () => checkUrl(j.url, j.sha);
+  });
   const results = await pool(runnable.filter(Boolean), conc);
   let ri = 0, ok = 0, bad = 0, fok = 0, fbad = 0;
   for (let i = 0; i < jobs.length; i++) {
@@ -205,12 +221,24 @@ async function verifyAll(args) {
       continue;
     }
     if (r.ok) { if (job.kind === 'entry') ok++; else fok++; } else { if (job.kind === 'entry') bad++; else fbad++; }
+    if (r.cached) {
+      console.log(`  ${tag}  CACHED    ${job.label}  checked less than ${Number(args['max-age'] || 24)}h ago`);
+      continue;
+    }
     console.log(`  ${tag}  ${r.ok ? 'MATCH   ' : 'NO MATCH'}  ${job.label}  ${r.hash.slice(0, 12)}...  ${r.ms} ms`);
   }
+  const next = {};
+  for (const j of jobs) {
+    if (!j) continue;
+    const k = keyOf(j);
+    next[k] = (j.cached && cache[k]) ? cache[k] : { sha: j.sha, at: now };
+  }
+  try { fs.writeFileSync(cachePath, JSON.stringify(next, null, 2)); } catch {}
   const ms = fmtMs(process.hrtime.bigint() - t0);
   const totalOk = ok + fok, totalBad = bad + fbad;
   console.log(`  result     ${totalOk} match, ${totalBad} failed, ${skipped} skipped`);
   if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
+  if (cachedCount) console.log(`  cache      ${cachedCount} of ${jobs.filter(Boolean).length} skipped, unchanged for under ${Number(args['max-age'] || 24)}h (${cachePath})`);
   console.log(`  checked in ${ms} ms at ${conc} in flight`);
   if (totalBad) process.exitCode = 2;
 }
