@@ -194,12 +194,12 @@ async function verifyAll(args) {
   let cache = {};
   try { cache = JSON.parse(fs.readFileSync(cachePath, 'utf8')); } catch {}
   const now = Date.now();
-  const keyOf = (job) => job.kind === 'entry' ? `entry:${job.sha}` : `file:${job.label}`;
+  const keyOf = (job) => `${job.kind}:${job.sha}:${job.url}`;
   let cachedCount = 0;
   const runnable = jobs.map(j => {
     if (!j) return null;
     const c = cache[keyOf(j)];
-    if (c && c.sha === j.sha && (now - c.at) < maxAgeMs) {
+    if (c && c.sha === j.sha && c.url === j.url && (now - c.at) < maxAgeMs) {
       cachedCount++;
       j.cached = true;
       return () => Promise.resolve({ ok: true, cached: true, hash: j.sha, ms: '0.0', err: null });
@@ -231,14 +231,14 @@ async function verifyAll(args) {
   for (const j of jobs) {
     if (!j) continue;
     const k = keyOf(j);
-    next[k] = (j.cached && cache[k]) ? cache[k] : { sha: j.sha, at: now };
+    next[k] = (j.cached && cache[k]) ? cache[k] : { sha: j.sha, url: j.url, at: now };
   }
   try { fs.writeFileSync(cachePath, JSON.stringify(next, null, 2)); } catch {}
   const ms = fmtMs(process.hrtime.bigint() - t0);
   const totalOk = ok + fok, totalBad = bad + fbad;
   console.log(`  result     ${totalOk} match, ${totalBad} failed, ${skipped} skipped`);
   if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
-  if (cachedCount) console.log(`  cache      ${cachedCount} of ${jobs.filter(Boolean).length} skipped, unchanged for under ${Number(args['max-age'] || 24)}h (${cachePath})`);
+  if (cachedCount) console.log(`  cache      ${cachedCount} of ${jobs.filter(Boolean).length} skipped, same hash and same URL, checked under ${Number(args['max-age'] || 24)}h ago (${cachePath})`);
   console.log(`  checked in ${ms} ms at ${conc} in flight`);
   if (totalBad) process.exitCode = 2;
 }
