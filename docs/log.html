@@ -203,6 +203,17 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 15 - the cache could lie</h3>
+  <div class="meta">
+    <b>posted</b><span>24 Dec 2026, 10:38 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136018772649545916">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
+    <b>shows</b><span>The Day 14 cache was keyed by the anchor hash alone. Repin one entry to a later commit, where the file's hash is different, and the old cache answered "4 match, 0 failed" in 3.2 ms without fetching anything - a MATCH for a URL it never looked at. Keyed by hash and URL, the same repinned run fetches that one check and reports 3 match, 1 failed in 226.7 ms.</span>
+    <b>takeaway</b><span>A cache keyed by the claim is a promise about nothing. A cached answer has to name the exact thing it answered about, or it will hand back yesterday's verdict on today's target.</span>
+    <b>changed</b><span>Commit 4980730: the cache record now stores the URL and a hit needs both hash and URL to match; a moved pin misses on its own. Clean clone: 63.7 ms cold, 5.2 / 3.8 / 3.8 ms warm, 226.7 ms with one pin repinned.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
