@@ -207,6 +207,8 @@ async function verifyAll(args) {
     return () => checkUrl(j.url, j.sha);
   });
   const results = await pool(runnable.filter(Boolean), conc);
+  const ri0 = [];
+  { let k = 0; for (let i = 0; i < jobs.length; i++) ri0[i] = jobs[i] ? k++ : -1; }
   let ri = 0, ok = 0, bad = 0, fok = 0, fbad = 0;
   for (let i = 0; i < jobs.length; i++) {
     if (i === fileStart && fileKeys.length) console.log(`  files      ${fileKeys.length} (versions the log names)`);
@@ -240,6 +242,27 @@ async function verifyAll(args) {
   if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
   if (cachedCount) console.log(`  cache      ${cachedCount} of ${jobs.filter(Boolean).length} skipped, same hash and same URL, checked under ${Number(args['max-age'] || 24)}h ago (${cachePath})`);
   console.log(`  checked in ${ms} ms at ${conc} in flight`);
+  if (args.report) {
+    const self = sha256(fs.readFileSync(new URL(import.meta.url)));
+    const rows = [];
+    for (let i = 0; i < jobs.length; i++) {
+      const j = jobs[i];
+      if (!j) continue;
+      const r = results[ri0[i]];
+      rows.push({ label: j.label, kind: j.kind, url: j.url, ok: !!r && r.ok && !r.err, source: j.cached ? 'cache' : 'network', ms: r ? r.ms : null, err: r && r.err ? r.err : null });
+    }
+    const report = {
+      checkedAt: new Date(now).toISOString(),
+      tool: { file: 'pitwall.mjs', sha256: self },
+      snapshot: snapPath, pins: pinsPath, cluster: snap.cluster,
+      maxAgeHours: Number(args['max-age'] || 24),
+      counts: { match: totalOk, failed: totalBad, skipped, cached: cachedCount },
+      ms: Number(ms),
+      checks: rows,
+    };
+    fs.writeFileSync(args.report, JSON.stringify(report, null, 2));
+    console.log(`  report     ${args.report} (${totalOk} match, ${totalBad} failed, tool sha256 ${self.slice(0, 12)}...)`);
+  }
   if (totalBad) process.exitCode = 2;
 }
 

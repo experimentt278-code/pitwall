@@ -36,7 +36,16 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   <h1>Build log, entry by entry</h1>
   <p class="lede">The running record for Superteam Vietnam's Winter Challenge: what each update shows, where it is posted, what I got stuck on, and what another builder can take from it. <a href="./">Back to the entries</a></p>
   <p class="lede">To check any file against its anchored hash yourself: <a href="verify.html">open the verify page</a>, drop the file in, and it prints MATCH or NO MATCH in the browser. Nothing is uploaded.</p>
+  <p class="lede" id="last-check">Last full check: see <a href="last-check.json">last-check.json</a>, written by the tool itself.</p>
 </header>
+<script>
+fetch('last-check.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  const el = document.getElementById('last-check');
+  if (!el || !d || !d.counts) return;
+  const when = new Date(d.checkedAt).toLocaleString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot. <a href="last-check.json">raw report</a>';
+}).catch(() => {});
+</script>
 <main>
 
 <h2>Updates</h2>
