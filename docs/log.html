@@ -223,6 +223,17 @@ fetch('last-check.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 16 - the page could not say when it was checked</h3>
+  <div class="meta">
+    <b>posted</b><span>25 Dec 2026, 10:30 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136379097249095703">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
+    <b>shows</b><span>Until today the freshness of every check was a sentence I typed on this page. Now <code>verify-all --report</code> writes the run itself to <a href="last-check.json">last-check.json</a>: the time, the counts, every check with its URL, whether it came from the network or the cache, its milliseconds, and the sha256 of the tool that ran. This page fetches that file and prints the line at the top.</span>
+    <b>takeaway</b><span>A freshness claim I type is my word. One the tool writes is a record, and it names the tool. Same rule as the anchors: the thing making the claim should not be the party being trusted.</span>
+    <b>changed</b><span>Commit 1a52ca8: --report writes the run as JSON and the page reads it. Clean clone: 75.2 ms cold with the report, 2.8 / 2.9 / 2.2 ms warm, 4 match, 0 failed, 1 skipped.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -261,7 +272,7 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 </main>
 <footer>
   One entry per builder for the Race Updates bounty. Each update is posted on X as it goes out, and this page carries the link and the date for each one.<br>
-  Days 1-15, last updated 24 Dec 2026, 8:35 PM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
+  Days 1-16, last updated 25 Dec 2026, 10:30 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
 </footer>
 
 <script>
