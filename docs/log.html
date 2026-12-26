@@ -255,6 +255,17 @@ async function sha256Hex(buf) {
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 17 - the report now names its snapshot</h3>
+  <div class="meta">
+    <b>posted</b><span>26 Dec 2026, 8:11 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136706369877065848">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
+    <b>shows</b><span>Day 16's report named the tool that ran it but not the data it read, so a change to entries.json or pins.json would leave yesterday's verdict sitting on the page. The report now carries the sha256 of both files, and this page fetches them, hashes them in the browser with Web Crypto and compares: 165 ms on a cold load, and the line at the top says whether the report describes the files you are reading.</span>
+    <b>takeaway</b><span>A freshness claim has to name what it is fresh about. Without that, a number in a file is a rumour with a timestamp on it.</span>
+    <b>changed</b><span>Commit 7b978d2: the report records inputs.entries.sha256 and inputs.pins.sha256, and the page checks them against the files it is showing. Clean clone: 62.2 ms cold with the report, 3.7 / 4.9 / 3.1 ms warm.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -293,7 +304,7 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 </main>
 <footer>
   One entry per builder for the Race Updates bounty. Each update is posted on X as it goes out, and this page carries the link and the date for each one.<br>
-  Days 1-16, last updated 25 Dec 2026, 10:30 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
+  Days 1-17, last updated 26 Dec 2026, 8:11 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
 </footer>
 
 <script>
