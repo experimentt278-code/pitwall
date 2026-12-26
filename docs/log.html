@@ -39,12 +39,33 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
   <p class="lede" id="last-check">Last full check: see <a href="last-check.json">last-check.json</a>, written by the tool itself.</p>
 </header>
 <script>
-fetch('last-check.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+async function sha256Hex(buf) {
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+(async () => {
   const el = document.getElementById('last-check');
-  if (!el || !d || !d.counts) return;
-  const when = new Date(d.checkedAt).toLocaleString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot. <a href="last-check.json">raw report</a>';
-}).catch(() => {});
+  if (!el) return;
+  try {
+    const t0 = performance.now();
+    const d = await (await fetch('last-check.json', { cache: 'no-store' })).json();
+    if (!d || !d.counts) return;
+    const when = new Date(d.checkedAt).toLocaleString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    let verdict = '';
+    if (d.inputs) {
+      const [e, p] = await Promise.all([
+        fetch('entries.json', { cache: 'no-store' }).then(r => r.arrayBuffer()),
+        fetch('pins.json', { cache: 'no-store' }).then(r => r.arrayBuffer()),
+      ]);
+      const [eh, ph] = await Promise.all([sha256Hex(e), sha256Hex(p)]);
+      const same = eh === d.inputs.entries.sha256 && ph === d.inputs.pins.sha256;
+      verdict = same
+        ? ' The report was produced from the exact <code>entries.json</code> and <code>pins.json</code> this page is showing, checked in your browser in ' + Math.round(performance.now() - t0) + ' ms.'
+        : ' <b style="color:#ff6b6b">This report is for an older snapshot than the files on this page</b> - it does not describe what you are reading.';
+    }
+    el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + ' <a href="last-check.json">raw report</a>';
+  } catch (err) {}
+})();
 </script>
 <main>
 

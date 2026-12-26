@@ -254,6 +254,10 @@ async function verifyAll(args) {
     const report = {
       checkedAt: new Date(now).toISOString(),
       tool: { file: 'pitwall.mjs', sha256: self },
+      inputs: {
+        entries: { path: snapPath, sha256: sha256(fs.readFileSync(snapPath)) },
+        pins: { path: pinsPath, sha256: sha256(fs.readFileSync(pinsPath)) },
+      },
       snapshot: snapPath, pins: pinsPath, cluster: snap.cluster,
       maxAgeHours: Number(args['max-age'] || 24),
       counts: { match: totalOk, failed: totalBad, skipped, cached: cachedCount },
