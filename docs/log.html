@@ -63,7 +63,14 @@ async function sha256Hex(buf) {
         ? ' The report was produced from the exact <code>entries.json</code> and <code>pins.json</code> this page is showing, checked in your browser in ' + Math.round(performance.now() - t0) + ' ms.'
         : ' <b style="color:#ff6b6b">This report is for an older snapshot than the files on this page</b> - it does not describe what you are reading.';
     }
-    el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + ' <a href="last-check.json">raw report</a>';
+    let cover = '';
+    if (d.coverage) {
+      const days = document.querySelectorAll('article.entry').length;
+      const checked = d.coverage.anchoredEntries + d.coverage.publishedFiles;
+      const notes = Math.max(0, days - checked);
+      cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + checked + ' are backed by a check in the report (' + d.coverage.anchoredEntries + ' anchored entries, ' + d.coverage.publishedFiles + ' recorded file versions), and ' + notes + ' are notes with no artifact, so there is nothing to verify for those.';
+    }
+    el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + cover + ' <a href="last-check.json">raw report</a>';
   } catch (err) {}
 })();
 </script>

@@ -260,6 +260,7 @@ async function verifyAll(args) {
       },
       snapshot: snapPath, pins: pinsPath, cluster: snap.cluster,
       maxAgeHours: Number(args['max-age'] || 24),
+      coverage: { anchoredEntries: ok + bad, publishedFiles: fileKeys.length, skipped },
       counts: { match: totalOk, failed: totalBad, skipped, cached: cachedCount },
       ms: Number(ms),
       checks: rows,

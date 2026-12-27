@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-26T06:06:55.782Z",
+  "checkedAt": "2026-12-27T07:07:20.501Z",
   "tool": {
     "file": "pitwall.mjs",
-    "sha256": "1053c09f08cf8b20b5e43386464694a1614fe87b7c8f2c7acee3a009c6d56fcf"
+    "sha256": "c9b4e5fe4c8f0d4a344e0318420b93a1f98302753a4ce41ecfec5e5538deae58"
   },
   "inputs": {
     "entries": {
@@ -18,13 +18,18 @@
   "pins": "docs/pins.json",
   "cluster": "local",
   "maxAgeHours": 24,
+  "coverage": {
+    "anchoredEntries": 1,
+    "publishedFiles": 3,
+    "skipped": 1
+  },
   "counts": {
     "match": 4,
     "failed": 0,
     "skipped": 1,
     "cached": 4
   },
-  "ms": 3.9,
+  "ms": 3.4,
   "checks": [
     {
       "label": "Day 1 - first build entry  @332c5ee",
