@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T07:07:20.501Z",
+  "checkedAt": "2026-12-27T07:07:31.361Z",
   "tool": {
     "file": "pitwall.mjs",
     "sha256": "c9b4e5fe4c8f0d4a344e0318420b93a1f98302753a4ce41ecfec5e5538deae58"
@@ -27,17 +27,17 @@
     "match": 4,
     "failed": 0,
     "skipped": 1,
-    "cached": 4
+    "cached": 0
   },
-  "ms": 3.4,
+  "ms": 92.3,
   "checks": [
     {
       "label": "Day 1 - first build entry  @332c5ee",
       "kind": "entry",
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/332c5ee/pitwall.mjs",
       "ok": true,
-      "source": "cache",
-      "ms": "0.0",
+      "source": "network",
+      "ms": "85.0",
       "err": null
     },
     {
@@ -45,8 +45,8 @@
       "kind": "file",
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/332c5ee/pitwall.mjs",
       "ok": true,
-      "source": "cache",
-      "ms": "0.0",
+      "source": "network",
+      "ms": "60.4",
       "err": null
     },
     {
@@ -54,8 +54,8 @@
       "kind": "file",
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/2cd2681/pitwall.mjs",
       "ok": true,
-      "source": "cache",
-      "ms": "0.0",
+      "source": "network",
+      "ms": "62.1",
       "err": null
     },
     {
@@ -63,8 +63,8 @@
       "kind": "file",
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/0673ee0/docs/verify.html",
       "ok": true,
-      "source": "cache",
-      "ms": "0.0",
+      "source": "network",
+      "ms": "62.2",
       "err": null
     }
   ]
