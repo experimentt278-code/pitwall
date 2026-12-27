@@ -68,7 +68,7 @@ async function sha256Hex(buf) {
       const days = document.querySelectorAll('article.entry').length;
       const checked = d.coverage.anchoredEntries + d.coverage.publishedFiles;
       const notes = Math.max(0, days - checked);
-      cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + checked + ' are backed by a check in the report (' + d.coverage.anchoredEntries + ' anchored entries, ' + d.coverage.publishedFiles + ' recorded file versions), and ' + notes + ' are notes with no artifact, so there is nothing to verify for those.';
+      cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + checked + ' are backed by a check in the report (' + d.coverage.anchoredEntries + (d.coverage.anchoredEntries === 1 ? ' anchored entry, ' : ' anchored entries, ') + d.coverage.publishedFiles + ' recorded file versions), and ' + notes + ' are notes with no artifact, so there is nothing to verify for those.';
     }
     el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms, run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + cover + ' <a href="last-check.json">raw report</a>';
   } catch (err) {}
