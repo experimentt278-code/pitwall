@@ -28,6 +28,70 @@
       "artifact": "docs/verify.html",
       "kind": "published",
       "note": "browser batch check; hash recorded at publication, not anchored"
+    },
+    "video/day7.mp4@15efad0": {
+      "sha256": "52e5bd03be64ba0362cf2f737f44c998e467acb49c2dd89cce129258bd16bd4a",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day07.mp4",
+      "kind": "published",
+      "note": "Day 7 video, stored in the repo so it survives the post"
+    },
+    "video/day8.mp4@15efad0": {
+      "sha256": "beb0b095ffb8d49ec97a122f8da1db17b25316e4d55d188e369ece2a084af0c6",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day08.mp4",
+      "kind": "published",
+      "note": "Day 8 video, stored in the repo so it survives the post"
+    },
+    "video/day9.mp4@15efad0": {
+      "sha256": "a81d6db4834fe2a1a1aa35a82408cad1e66cfb1138bef2c5227613ef1507dca4",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day09.mp4",
+      "kind": "published",
+      "note": "Day 9 video, stored in the repo so it survives the post"
+    },
+    "video/day14.mp4@15efad0": {
+      "sha256": "a8355753ffce2ca1e3c55788e84f47fe37e6920556ef76699be38529ec9aeed0",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day14.mp4",
+      "kind": "published",
+      "note": "Day 14 video, stored in the repo so it survives the post"
+    },
+    "video/day15.mp4@15efad0": {
+      "sha256": "cba8046f6f2b57d0eb8c791b5d1f6a16e140ef441558c14b673968630c0e1807",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day15.mp4",
+      "kind": "published",
+      "note": "Day 15 video, stored in the repo so it survives the post"
+    },
+    "video/day16.mp4@15efad0": {
+      "sha256": "c114d81e0d956ff394a7eaddfac1ee82739da028a8e51f10691f13df43929e96",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day16.mp4",
+      "kind": "published",
+      "note": "Day 16 video, stored in the repo so it survives the post"
+    },
+    "video/day17.mp4@15efad0": {
+      "sha256": "8e3124a45e9b8c6a74e306da7ee63a82e9207bd4ab16161b02f661e3e43b668b",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day17.mp4",
+      "kind": "published",
+      "note": "Day 17 video, stored in the repo so it survives the post"
+    },
+    "video/day18.mp4@15efad0": {
+      "sha256": "a91128b8eb04e17548d79608c397056ee67d6d0c38aa264cd8592cf721f6ca86",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "15efad0",
+      "artifact": "docs/video/day18.mp4",
+      "kind": "published",
+      "note": "Day 18 video, stored in the repo so it survives the post"
     }
   }
 }
