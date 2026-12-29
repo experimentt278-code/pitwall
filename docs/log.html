@@ -295,6 +295,17 @@ async function sha256Hex(buf) {
   </div>
 </article>
 
+<article class="entry">
+  <h3>Day 20 - one run was never a measurement</h3>
+  <div class="meta">
+    <b>posted</b><span>29 Dec 2026, 8:30 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2137798329907945684">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
+    <b>shows</b><span>Thirteen checks on identical files gave 645 ms one morning, 386 the next and 133 on another, and each one went into this log as if it described the tool. Five runs back to back: 163.3, 119.7, 46.8, 35.2, 59.1 ms. <code>verify-all --trials N</code> now ignores the cache, runs the checks N times and prints every run plus the median, and this page says when a number is a median.</span>
+    <b>takeaway</b><span>A single sample from a system with that much spread is a story about the moment, not a property of the tool. If the next person cannot reproduce the number, it is an anecdote with a timestamp.</span>
+    <b>changed</b><span>Commit 732dd40: --trials prints every run and the median, the report carries both, and the page labels it. Concurrency did not rescue it either: medians at 1, 4 and 16 in flight were 70.1, 126.2 and 108.9 ms, which is the same noise in a different order. Today's median: 59.1 ms over 5 trials, 13 match, 0 failed.</span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -333,7 +344,7 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 </main>
 <footer>
   One entry per builder for the Race Updates bounty. Each update is posted on X as it goes out, and this page carries the link and the date for each one.<br>
-  Days 1-19, last updated 28 Dec 2026, 8:18 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
+  Days 1-20, last updated 29 Dec 2026, 8:30 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
 </footer>
 
 <script>
