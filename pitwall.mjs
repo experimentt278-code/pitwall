@@ -206,7 +206,17 @@ async function verifyAll(args) {
     }
     return () => checkUrl(j.url, j.sha);
   });
-  const results = await pool(runnable.filter(Boolean), conc);
+  const trials = Math.max(1, Number(args.trials || 1));
+  const trialMs = [];
+  let results;
+  for (let t = 0; t < trials; t++) {
+    const tStart = process.hrtime.bigint();
+    const jobsT = trials > 1 ? jobs.map(j => (j ? () => checkUrl(j.url, j.sha) : null)) : runnable;
+    results = await pool(jobsT.filter(Boolean), conc);
+    trialMs.push(Number(fmtMs(process.hrtime.bigint() - tStart)));
+  }
+  const sorted = [...trialMs].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
   const ri0 = [];
   { let k = 0; for (let i = 0; i < jobs.length; i++) ri0[i] = jobs[i] ? k++ : -1; }
   let ri = 0, ok = 0, bad = 0, fok = 0, fbad = 0;
@@ -236,12 +246,17 @@ async function verifyAll(args) {
     next[k] = (j.cached && cache[k]) ? cache[k] : { sha: j.sha, url: j.url, at: now };
   }
   try { fs.writeFileSync(cachePath, JSON.stringify(next, null, 2)); } catch {}
-  const ms = fmtMs(process.hrtime.bigint() - t0);
+  const ms = trials > 1 ? median.toFixed(1) : fmtMs(process.hrtime.bigint() - t0);
   const totalOk = ok + fok, totalBad = bad + fbad;
   console.log(`  result     ${totalOk} match, ${totalBad} failed, ${skipped} skipped`);
   if (fileKeys.length) console.log(`             ${ok} anchored entries, ${fok} published files`);
   if (cachedCount) console.log(`  cache      ${cachedCount} of ${jobs.filter(Boolean).length} skipped, same hash and same URL, checked under ${Number(args['max-age'] || 24)}h ago (${cachePath})`);
-  console.log(`  checked in ${ms} ms at ${conc} in flight`);
+  if (trials > 1) {
+    console.log(`  trials     ${trialMs.map(x => x.toFixed(1)).join(' / ')} ms (network, cache ignored)`);
+    console.log(`  median     ${median.toFixed(1)} ms over ${trials} trials at ${conc} in flight`);
+  } else {
+    console.log(`  checked in ${ms} ms at ${conc} in flight`);
+  }
   if (args.report) {
     const self = sha256(fs.readFileSync(new URL(import.meta.url)));
     const rows = [];
@@ -263,6 +278,7 @@ async function verifyAll(args) {
       coverage: { anchoredEntries: ok + bad, publishedFiles: fileKeys.length, skipped },
       counts: { match: totalOk, failed: totalBad, skipped, cached: cachedCount },
       ms: Number(ms),
+      trials: trials > 1 ? { runs: trialMs.map(x => Number(x.toFixed(1))), median: Number(median.toFixed(1)) } : null,
       checks: rows,
     };
     fs.writeFileSync(args.report, JSON.stringify(report, null, 2));
