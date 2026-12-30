@@ -157,7 +157,8 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>A fast, correct check can still answer the wrong question. The file moved and the anchor did not, and if the reference can move it is not a reference.</span>
     <b>changed</b><span>Commit 02542d8: the entries page links the exact artifact version each anchor hashed, and says so when the file has moved.</span>
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="332c5ee" data-kind="anchored">verify this file</a> <em class="vout" data-kind="anchored">not run: anchored hash</em></span>
-    </div>
+        <b>video</b><span><a href="verify.html?file=video/day07.mp4&amp;hash=52e5bd03be64ba0362cf2f737f44c998e467acb49c2dd89cce129258bd16bd4a">check this video in the browser</a> - <a href="video/day07.mp4">the file</a> - sha256 <code>52e5bd03be64ba03...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -169,7 +170,8 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>The check did not get faster. It got answerable. A reference that can move is not a reference.</span>
     <b>changed</b><span>Commit 02542d8 carries the pinned-artifact links; this update is the account of the bug behind them, not a new feature.</span>
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="332c5ee" data-kind="anchored">verify this file</a> <em class="vout" data-kind="anchored">not run: anchored hash</em></span>
-    </div>
+        <b>video</b><span><a href="verify.html?file=video/day08.mp4&amp;hash=beb0b095ffb8d49ec97a122f8da1db17b25316e4d55d188e369ece2a084af0c6">check this video in the browser</a> - <a href="video/day08.mp4">the file</a> - sha256 <code>beb0b095ffb8d49e...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -181,7 +183,8 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>A check that cannot fail is not a check. The command earns its number by failing once on purpose.</span>
     <b>changed</b><span>Commit 2cd2681: <code>verify-all</code> in pitwall.mjs, and docs/pins.json mapping each anchor hash to its repository, commit and artifact.</span>
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="2cd2681" data-kind="published">verify this file</a> <em class="vout" data-kind="published">not run: publication hash</em></span>
-    </div>
+        <b>video</b><span><a href="verify.html?file=video/day09.mp4&amp;hash=a81d6db4834fe2a1a1aa35a82408cad1e66cfb1138bef2c5227613ef1507dca4">check this video in the browser</a> - <a href="video/day09.mp4">the file</a> - sha256 <code>a81d6db4834fe2a1...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -237,7 +240,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>4 checks from a clean clone: 68.1 ms cold, then 3.8, 5.5 and 3.5 ms when nothing had changed, and 69.5 ms with the cache forced off. Every run: 4 match, 0 failed, 1 skipped.</span>
     <b>takeaway</b><span>Re-checking an unchanged entry can skip the fetch, but only inside an age the reader picked. The cache is keyed by the pin hash, so a changed entry misses it on its own.</span>
     <b>changed</b><span>Commit dfeba49: verify-all caches matched entries keyed by pin hash, --max-age sets how long a result counts (default 24h), --max-age 0 forces the full re-fetch.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day14.mp4&amp;hash=a8355753ffce2ca1e3c55788e84f47fe37e6920556ef76699be38529ec9aeed0">check this video in the browser</a> - <a href="video/day14.mp4">the file</a> - sha256 <code>a8355753ffce2ca1...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -248,7 +252,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>The Day 14 cache was keyed by the anchor hash alone. Repin one entry to a later commit, where the file's hash is different, and the old cache answered "4 match, 0 failed" in 3.2 ms without fetching anything - a MATCH for a URL it never looked at. Keyed by hash and URL, the same repinned run fetches that one check and reports 3 match, 1 failed in 226.7 ms.</span>
     <b>takeaway</b><span>A cache keyed by the claim is a promise about nothing. A cached answer has to name the exact thing it answered about, or it will hand back yesterday's verdict on today's target.</span>
     <b>changed</b><span>Commit 4980730: the cache record now stores the URL and a hit needs both hash and URL to match; a moved pin misses on its own. Clean clone: 63.7 ms cold, 5.2 / 3.8 / 3.8 ms warm, 226.7 ms with one pin repinned.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day15.mp4&amp;hash=cba8046f6f2b57d0eb8c791b5d1f6a16e140ef441558c14b673968630c0e1807">check this video in the browser</a> - <a href="video/day15.mp4">the file</a> - sha256 <code>cba8046f6f2b57d0...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -259,7 +264,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>Until today the freshness of every check was a sentence I typed on this page. Now <code>verify-all --report</code> writes the run itself to <a href="last-check.json">last-check.json</a>: the time, the counts, every check with its URL, whether it came from the network or the cache, its milliseconds, and the sha256 of the tool that ran. This page fetches that file and prints the line at the top.</span>
     <b>takeaway</b><span>A freshness claim I type is my word. One the tool writes is a record, and it names the tool. Same rule as the anchors: the thing making the claim should not be the party being trusted.</span>
     <b>changed</b><span>Commit 1a52ca8: --report writes the run as JSON and the page reads it. Clean clone: 75.2 ms cold with the report, 2.8 / 2.9 / 2.2 ms warm, 4 match, 0 failed, 1 skipped.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day16.mp4&amp;hash=c114d81e0d956ff394a7eaddfac1ee82739da028a8e51f10691f13df43929e96">check this video in the browser</a> - <a href="video/day16.mp4">the file</a> - sha256 <code>c114d81e0d956ff3...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -270,7 +276,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>Day 16's report named the tool that ran it but not the data it read, so a change to entries.json or pins.json would leave yesterday's verdict sitting on the page. The report now carries the sha256 of both files, and this page fetches them, hashes them in the browser with Web Crypto and compares: 165 ms on a cold load, and the line at the top says whether the report describes the files you are reading.</span>
     <b>takeaway</b><span>A freshness claim has to name what it is fresh about. Without that, a number in a file is a rumour with a timestamp on it.</span>
     <b>changed</b><span>Commit 7b978d2: the report records inputs.entries.sha256 and inputs.pins.sha256, and the page checks them against the files it is showing. Clean clone: 62.2 ms cold with the report, 3.7 / 4.9 / 3.1 ms warm.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day17.mp4&amp;hash=8e3124a45e9b8c6a74e306da7ee63a82e9207bd4ab16161b02f661e3e43b668b">check this video in the browser</a> - <a href="video/day17.mp4">the file</a> - sha256 <code>8e3124a45e9b8c6a...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -281,7 +288,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>The report said 4 match on a log with seventeen days, which invites the reading that everything here is verified. It is not: 1 anchored entry and 3 recorded file versions are checkable, and the other days are notes with no artifact to hash. The report now carries that coverage and this page prints it against its own day count.</span>
     <b>takeaway</b><span>A proof that overstates its reach is worse than no proof, because it spends trust it has not earned. The fix is not more checking, it is saying plainly how far the checking goes.</span>
     <b>changed</b><span>Commit 87dfb66: the report records anchoredEntries, publishedFiles and skipped, and the page turns them into a coverage line. Clean clone: 92.3 ms cold with the report, 3.2 / 3.3 / 3.9 ms warm, browser check 184 ms.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day18.mp4&amp;hash=a91128b8eb04e17548d79608c397056ee67d6d0c38aa264cd8592cf721f6ca86">check this video in the browser</a> - <a href="video/day18.mp4">the file</a> - sha256 <code>a91128b8eb04e175...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -292,7 +300,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>Until today the only copy of each day's work was a post on X, and Day 3's post is already gone. Eight of the published videos (days 7, 8, 9 and 14-19) are now files in this repo under <code>docs/video/</code>, each with its sha256 recorded in pins.json, and verify-all downloads every one from the repo and compares the hash: 13 checks, 13 match, 0 failed, 645 ms cold for 5 MB, 4 ms warm.</span>
     <b>takeaway</b><span>A log whose evidence sits on someone else's server is a citation, not a record. Storing the file and recording its hash is not proof the work was good; it is proof the file did not change after I said it was done.</span>
     <b>changed</b><span>Commits 15efad0, 8b52476 and cab6b61: the videos are in the repo, pinned, and checked. Coverage goes from 4 checks to 13. Days 1-6 and 10-13 have no stored video, because those files were lost with my scratch disk, and they stay notes.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day19.mp4&amp;hash=2dadc359abe2f8b21bffcade5e326f621129c70e3d38e480d97f0cec6ee56af8">check this video in the browser</a> - <a href="video/day19.mp4">the file</a> - sha256 <code>2dadc359abe2f8b2...</code></span>
+</div>
 </article>
 
 <article class="entry">
@@ -303,7 +312,8 @@ async function sha256Hex(buf) {
     <b>shows</b><span>Thirteen checks on identical files gave 645 ms one morning, 386 the next and 133 on another, and each one went into this log as if it described the tool. Five runs back to back: 163.3, 119.7, 46.8, 35.2, 59.1 ms. <code>verify-all --trials N</code> now ignores the cache, runs the checks N times and prints every run plus the median, and this page says when a number is a median.</span>
     <b>takeaway</b><span>A single sample from a system with that much spread is a story about the moment, not a property of the tool. If the next person cannot reproduce the number, it is an anecdote with a timestamp.</span>
     <b>changed</b><span>Commit 732dd40: --trials prints every run and the median, the report carries both, and the page labels it. Concurrency did not rescue it either: medians at 1, 4 and 16 in flight were 70.1, 126.2 and 108.9 ms, which is the same noise in a different order. Today's median: 59.1 ms over 5 trials, 13 match, 0 failed.</span>
-  </div>
+      <b>video</b><span><a href="verify.html?file=video/day20.mp4&amp;hash=a4e93e07ba4702115495110b55225bfcd45882484446ae21a035da5b230987e5">check this video in the browser</a> - <a href="video/day20.mp4">the file</a> - sha256 <code>a4e93e07ba470211...</code></span>
+</div>
 </article>
 
 <h2>What I studied before building</h2>

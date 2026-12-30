@@ -181,6 +181,25 @@ node pitwall.mjs verify --hash &lt;anchored hash&gt; --file yourfile.zip</pre>
     }
   }
 
+  var preFile=qp.get('file');
+  if(preFile){
+    (async function(){
+      setVerdict('Fetching '+preFile,'idle');
+      try{
+        var t0=performance.now();
+        var res=await fetch(preFile,{cache:'no-store'});
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        var buf=await res.arrayBuffer();
+        var fetchMs=performance.now()-t0;
+        var remote={name:preFile.split('/').pop(), size:buf.byteLength, arrayBuffer:function(){ return Promise.resolve(buf); }};
+        await handle(remote);
+        ftime.textContent = ftime.textContent + ' + ' + fetchMs.toFixed(1) + ' ms to fetch it';
+      }catch(e){
+        setVerdict('Could not fetch '+preFile+': '+(e&&e.message?e.message:e),'nomatch');
+      }
+    })();
+  }
+
   fileInput.addEventListener('change',function(){ handle(fileInput.files[0]); });
   ['dragenter','dragover'].forEach(function(ev){
     drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('over'); });
