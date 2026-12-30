@@ -316,6 +316,18 @@ async function sha256Hex(buf) {
 </div>
 </article>
 
+<article class="entry">
+  <h3>Day 21 - one click from the claim to the verdict</h3>
+  <div class="meta">
+    <b>posted</b><span>30 Dec 2026, 8:07 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2138154876588712059">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
+    <b>shows</b><span>Yesterday the videos were in the repo with their hashes, but checking one meant finding the file, downloading 750 KB and dragging it into the verify page. <a href="verify.html?file=video/day21.mp4&amp;hash=7fc1137de5a38316d3e41ebc5b749546eab3c9a75f4c46591c9c7263860fa1af">Each stored video now has a one-click check</a>: the page fetches the file from this site, hashes it in the browser and prints the verdict. day18.mp4: 734.5 KB fetched in 66.0 ms and hashed in 1.0 ms, MATCH.</span>
+    <b>takeaway</b><span>A check that costs four steps gets run by the person who wrote it and nobody else. A check that costs one click gets run by someone who is only curious, and curiosity is the only budget a stranger has for my work.</span>
+    <b>changed</b><span>Commit 933c454: verify.html takes a <code>file</code> parameter, fetches it, hashes it and compares with the <code>hash</code> parameter; ten day blocks carry the link, one for each stored video.</span>
+    <b>video</b><span><a href="verify.html?file=video/day21.mp4&amp;hash=7fc1137de5a38316d3e41ebc5b749546eab3c9a75f4c46591c9c7263860fa1af">check this video in the browser</a> - <a href="video/day21.mp4">the file</a> - sha256 <code>7fc1137de5a38316...</code></span>
+  </div>
+</article>
+
 <h2>What I studied before building</h2>
 <ul>
   <li>Road to Colosseum, Superteam Vietnam's previous program (Oct 2026): 80 teams, 16 shortlisted, 6 winners. The products that made the stage named a specific user and a specific job. Source: <a href="https://voh.com.vn/cong-nghe/6-doi-cong-nghe-viet-nam-se-tranh-tai-toan-cau-672872.html">VOH report on the Demo Day</a>.</li>
@@ -354,7 +366,7 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 </main>
 <footer>
   One entry per builder for the Race Updates bounty. Each update is posted on X as it goes out, and this page carries the link and the date for each one.<br>
-  Days 1-20, last updated 29 Dec 2026, 8:30 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
+  Days 1-21, last updated 30 Dec 2026, 8:07 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
 </footer>
 
 <script>

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T06:30:56.144Z",
+  "checkedAt": "2026-12-30T06:07:37.490Z",
   "tool": {
     "file": "pitwall.mjs",
     "sha256": "e2584bb765d058ad925a180d75941d6446b3795b43e5090d7a312b235acac58d"
@@ -11,7 +11,7 @@
     },
     "pins": {
       "path": "docs/pins.json",
-      "sha256": "274a60a4cea97f3c79a5b0c6ae3d28703e0d3aafab93f3867099b306e77a08a0"
+      "sha256": "b0691d9aaaaf68e32acda973a76d9a6cc90a24830cf104d1a8f5adf7c3e4d7b5"
     }
   },
   "snapshot": "docs/entries.json",
@@ -20,25 +20,25 @@
   "maxAgeHours": 24,
   "coverage": {
     "anchoredEntries": 1,
-    "publishedFiles": 13,
+    "publishedFiles": 14,
     "skipped": 1
   },
   "counts": {
-    "match": 14,
+    "match": 15,
     "failed": 0,
     "skipped": 1,
     "cached": 0
   },
-  "ms": 111.9,
+  "ms": 73.5,
   "trials": {
     "runs": [
-      391.1,
-      111.9,
-      442.6,
-      92.1,
-      72.7
+      464.7,
+      73.5,
+      55,
+      76.2,
+      56.6
     ],
-    "median": 111.9
+    "median": 73.5
   },
   "checks": [
     {
@@ -47,7 +47,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/332c5ee/pitwall.mjs",
       "ok": true,
       "source": "network",
-      "ms": "4.2",
+      "ms": "3.6",
       "err": null
     },
     {
@@ -56,7 +56,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/332c5ee/pitwall.mjs",
       "ok": true,
       "source": "network",
-      "ms": "4.1",
+      "ms": "3.6",
       "err": null
     },
     {
@@ -74,7 +74,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/0673ee0/docs/verify.html",
       "ok": true,
       "source": "network",
-      "ms": "41.2",
+      "ms": "3.6",
       "err": null
     },
     {
@@ -83,7 +83,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day07.mp4",
       "ok": true,
       "source": "network",
-      "ms": "8.4",
+      "ms": "4.7",
       "err": null
     },
     {
@@ -92,7 +92,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day08.mp4",
       "ok": true,
       "source": "network",
-      "ms": "7.2",
+      "ms": "7.4",
       "err": null
     },
     {
@@ -101,7 +101,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day09.mp4",
       "ok": true,
       "source": "network",
-      "ms": "5.6",
+      "ms": "12.6",
       "err": null
     },
     {
@@ -110,7 +110,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day14.mp4",
       "ok": true,
       "source": "network",
-      "ms": "31.1",
+      "ms": "5.9",
       "err": null
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day15.mp4",
       "ok": true,
       "source": "network",
-      "ms": "17.5",
+      "ms": "13.1",
       "err": null
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day16.mp4",
       "ok": true,
       "source": "network",
-      "ms": "24.6",
+      "ms": "15.9",
       "err": null
     },
     {
@@ -137,7 +137,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day17.mp4",
       "ok": true,
       "source": "network",
-      "ms": "10.9",
+      "ms": "22.2",
       "err": null
     },
     {
@@ -146,7 +146,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/15efad0/docs/video/day18.mp4",
       "ok": true,
       "source": "network",
-      "ms": "7.5",
+      "ms": "19.4",
       "err": null
     },
     {
@@ -155,7 +155,7 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/522035c/docs/video/day19.mp4",
       "ok": true,
       "source": "network",
-      "ms": "10.3",
+      "ms": "33.3",
       "err": null
     },
     {
@@ -164,7 +164,16 @@
       "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/8673f8f/docs/video/day20.mp4",
       "ok": true,
       "source": "network",
-      "ms": "31.7",
+      "ms": "22.9",
+      "err": null
+    },
+    {
+      "label": "video/day21.mp4@ac75bcc",
+      "kind": "file",
+      "url": "https://raw.githubusercontent.com/experimentt278-code/pitwall/ac75bcc/docs/video/day21.mp4",
+      "ok": true,
+      "source": "network",
+      "ms": "23.2",
       "err": null
     }
   ]
