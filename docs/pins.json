@@ -124,6 +124,14 @@
       "artifact": "docs/video/day22.mp4",
       "kind": "published",
       "note": "Day 22 video, stored in the repo so it survives the post"
+    },
+    "video/day23.mp4@bfc42d5": {
+      "sha256": "538ce7f66abdea5e276bd6870037b613ce54ab699eb02d6f30a49b2b7b2d5781",
+      "repo": "experimentt278-code/pitwall",
+      "commit": "bfc42d5",
+      "artifact": "docs/video/day23.mp4",
+      "kind": "published",
+      "note": "Day 23 video, stored in the repo so it survives the post"
     }
   }
 }
