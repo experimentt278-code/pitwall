@@ -308,6 +308,42 @@ async function exportJson(args) {
   console.log(`exported ${entries.length} entries to ${target}`);
 }
 
+async function preflight(args) {
+  const t0 = process.hrtime.bigint();
+  const rpc = args.rpc || RPC;
+  const conn = new Connection(rpc, 'confirmed');
+  const out = [];
+  let version = null, rpcMs = null, rpcErr = null;
+  try {
+    const t1 = process.hrtime.bigint();
+    version = await conn.getVersion();
+    rpcMs = fmtMs(process.hrtime.bigint() - t1);
+  } catch (e) { rpcErr = e.message; }
+  let wallet = null, keyErr = null;
+  try { wallet = loadKey().publicKey.toBase58(); } catch (e) { keyErr = e.message; }
+  let balance = null;
+  if (wallet && !rpcErr) {
+    try { balance = (await conn.getBalance(new PublicKey(wallet))) / LAMPORTS_PER_SOL; } catch (e) { balance = null; }
+  }
+  const cluster = rpc.includes('devnet') ? 'devnet' : rpc.includes('localhost') || rpc.includes('127.0.0.1') ? 'local' : 'mainnet-beta';
+  const blockers = [];
+  if (rpcErr) blockers.push('RPC unreachable: ' + rpcErr);
+  if (keyErr) blockers.push('no keypair at ' + KEY_PATH);
+  if (balance === 0) blockers.push('balance 0 SOL: cannot pay a transaction fee');
+  if (cluster === 'local') blockers.push('cluster is local: entries prove the mechanism to you and nothing to a stranger');
+  const ms = fmtMs(process.hrtime.bigint() - t0);
+  console.log('pitwall preflight');
+  console.log(`  rpc        ${rpc}`);
+  console.log(`  cluster    ${cluster}`);
+  console.log(`  reachable  ${rpcErr ? 'NO - ' + rpcErr : 'yes, getVersion in ' + rpcMs + ' ms' + (version ? ' (solana-core ' + version['solana-core'] + ')' : '')}`);
+  console.log(`  wallet     ${wallet ? wallet : 'none' + (keyErr ? ' (' + keyErr + ')' : '')}`);
+  console.log(`  balance    ${balance === null ? 'unknown' : balance + ' SOL'}`);
+  console.log(`  verdict    ${blockers.length ? 'cannot anchor - ' + blockers.length + ' blocker(s)' : 'ready to anchor'}`);
+  for (const b of blockers) console.log(`             - ${b}`);
+  console.log(`  checked in ${ms} ms`);
+  if (blockers.length) process.exitCode = 2;
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
 const args = {};
 for (let i = 0; i < rest.length; i++) {
@@ -318,4 +354,5 @@ else if (cmd === 'list') await list(args);
 else if (cmd === 'verify') await verify(args);
 else if (cmd === 'verify-all') await verifyAll(args);
 else if (cmd === 'export') await exportJson(args);
-else { console.log('usage: pitwall post|list|verify|verify-all|export [options]'); process.exit(1); }
+else if (cmd === 'preflight') await preflight(args);
+else { console.log('usage: pitwall post|list|verify|verify-all|export|preflight [options]'); process.exit(1); }
