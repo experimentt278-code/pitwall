@@ -28,15 +28,17 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
 .vout{font-style:normal;color:#8b96a5;font-size:12px}
 .vout.ok{color:#3ddc97;font-weight:600}
 .vout.bad{color:#ff6b6b;font-weight:600}
+.state{font-size:20px;line-height:1.5;color:#e8eaed;margin:18px 0 6px;font-weight:600}
+.fine{font-size:13px;line-height:1.6;color:#8a929e;margin:0 0 18px}
 </style>
 </head>
 <body>
 <header>
   <div class="tag">Pitwall / Race Updates</div>
   <h1>Build log, entry by entry</h1>
-  <p class="lede">The running record for Superteam Vietnam's Winter Challenge: what each update shows, where it is posted, what I got stuck on, and what another builder can take from it. <a href="./">Back to the entries</a></p>
-  <p class="lede">To check any file against its anchored hash yourself: <a href="verify.html">open the verify page</a>, drop the file in, and it prints MATCH or NO MATCH in the browser. Nothing is uploaded.</p>
-  <p class="lede" id="last-check">Last full check: see <a href="last-check.json">last-check.json</a>, written by the tool itself.</p>
+  <p class="state" id="state">Loading the state of this log...</p>
+  <p class="fine" id="last-check">Last full check: see <a href="last-check.json">last-check.json</a>, written by the tool itself.</p>
+  <p class="lede">The running record for Superteam Vietnam's Winter Challenge: what each update shows, where it was posted, and what another builder can take from it. <a href="./">Back to the entries</a></p>
 </header>
 <script>
 async function sha256Hex(buf) {
@@ -69,6 +71,13 @@ async function sha256Hex(buf) {
       const checked = d.coverage.anchoredEntries + d.coverage.publishedFiles;
       const notes = Math.max(0, days - checked);
       cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + checked + ' are backed by a check in the report (' + d.coverage.anchoredEntries + (d.coverage.anchoredEntries === 1 ? ' anchored entry, ' : ' anchored entries, ') + d.coverage.publishedFiles + ' recorded file versions), and ' + notes + ' are notes with no artifact, so there is nothing to verify for those.';
+    }
+    const stateEl = document.getElementById('state');
+    if (stateEl) {
+      const days = document.querySelectorAll('article.entry').length;
+      const vids = document.querySelectorAll('a[href*="verify.html?file=video/"]').length;
+      const anchors = d.coverage ? d.coverage.anchoredEntries : 0;
+      stateEl.innerHTML = '<b>' + days + ' days.</b> ' + vids + ' videos stored, each checkable in one click. ' + anchors + ' entry anchored on a local validator. Last full check ' + when + ': ' + d.counts.match + ' match, ' + d.counts.failed + ' failed.';
     }
     el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms' + (d.trials ? ' (median of ' + d.trials.runs.length + ' trials)' : '') + ', run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + cover + ' <a href="last-check.json">raw report</a>';
   } catch (err) {}
