@@ -82,9 +82,9 @@ async function sha256Hex(buf) {
       const days = document.querySelectorAll('article.entry').length;
       const vids = document.querySelectorAll('a[href*="verify.html?file=video/"]').length;
       const anchors = d.coverage ? d.coverage.anchoredEntries : 0;
-      stateEl.innerHTML = '<b>' + days + ' days.</b> ' + vids + ' videos stored, each checkable in one click. ' + anchors + ' entry anchored on a local validator. Last full check ' + when + ': ' + d.counts.match + ' match, ' + d.counts.failed + ' failed.';
+      stateEl.innerHTML = '<b>' + days + ' days.</b> ' + vids + ' videos stored, each checkable in one click. ' + anchors + ' entry anchored on a local validator. Last full check ' + when + ': ' + d.counts.match + ' match, ' + d.counts.failed + ' failed' + (d.trials ? ', ' + Math.round(d.trials.runs[0]) + ' ms on a cold first run' : '') + '.';
     }
-    el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms' + (d.trials ? ' (median of ' + d.trials.runs.length + ' trials)' : '') + ', run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + cover + ' <a href="last-check.json">raw report</a>';
+    el.innerHTML = 'Last full check: <b>' + when + ' Cairo</b> - ' + d.counts.match + ' match, ' + d.counts.failed + ' failed, ' + d.counts.skipped + ' skipped in ' + Math.round(d.ms) + ' ms' + (d.trials ? ' (median of ' + d.trials.runs.length + ' trials; the first run, which is what a visitor gets cold, was ' + Math.round(d.trials.runs[0]) + ' ms)' : '') + ', run by pitwall.mjs <code>' + String(d.tool.sha256).slice(0, 12) + '</code> on the ' + d.cluster + ' snapshot.' + verdict + cover + ' <a href="last-check.json">raw report</a>';
   } catch (err) {}
 })();
 </script>
