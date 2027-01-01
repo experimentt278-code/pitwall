@@ -30,6 +30,11 @@ pre{background:#0b0e13;border:1px solid #20262f;border-radius:10px;padding:14px 
 .vout.bad{color:#ff6b6b;font-weight:600}
 .state{font-size:20px;line-height:1.5;color:#e8eaed;margin:18px 0 6px;font-weight:600}
 .fine{font-size:13px;line-height:1.6;color:#8a929e;margin:0 0 18px}
+.fold{margin-top:6px}
+.fold>summary{cursor:pointer;font:600 13px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a929e;padding:6px 0;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:hover{color:#6cd6a0}
+.fold[open]>summary{color:#6cd6a0;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -89,6 +94,8 @@ async function sha256Hex(buf) {
 
 <article class="entry">
   <h3>Day 1 - the faucet said no, so I ran the chain myself</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>recorded</b><span>8 Dec 2026</span>
     <b>length</b><span>1:58, English, subtitles burned in</span>
@@ -98,10 +105,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>The stuck point is logged as its own entry instead of being cleaned up afterwards, and every entry prints the cluster it ran on.</span>
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="332c5ee" data-kind="anchored">verify this file</a> <em class="vout" data-kind="anchored">not run: anchored hash</em></span>
     </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 2 - a session gave a test, and my page failed it</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>recorded</b><span>9 Dec 2026</span>
     <b>length</b><span>1:26, English, subtitles burned in</span>
@@ -110,10 +120,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>Name the cheapest check a stranger can actually run. If the answer is "trust me", the claim is not evidence yet. A badge that prints the cluster costs an afternoon and turns a vague claim into a testable one.</span>
     <b>changed</b><span>The badge and the headline already carried the cluster before the session (fbb5651, 3ebe94f); the session is what made that the claim the page is built around. After it: a devnet address line under the lede (15fe79d) and the phone-width header fixes (d0fc636, 2d8b320).</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 3 - the proof check a stranger can run</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>10 Dec 2026, 5:35 PM Cairo on X: @MoSobhy225830. That post no longer resolves (checked 24 Dec 2026); the same check is in the <a href="https://x.com/MoSobhy225830/status/2131059071776120860">Day 4 post</a> and in <a href="verify.html">the verify page</a>.</span>
     <b>format</b><span>Image post, not a video: the check itself, as one block.</span>
@@ -121,10 +134,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>If checking your proof needs your tool, it is not proof yet. The check has to be one command a stranger can run without installing anything.</span>
     <b>changed</b><span>No code change. What changed is where the check sits: it is now the first thing a post shows, instead of a section further down this page.</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 4 - the check catches a file I broke on purpose</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>10 Dec 2026, 6:10 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2131059071776120860">@MoSobhy225830</a>, with the caveat as a reply at 6:11 PM: <a href="https://x.com/MoSobhy225830/status/2131059200067604795">reply</a></span>
     <b>format</b><span>Text only. No video and no image for Day 4.</span>
@@ -133,10 +149,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>A check that costs milliseconds is cheap enough to run every time, and the same command that confirms a good file catches a broken one.</span>
     <b>changed</b><span>The verify command gained --entry and --hash modes and now prints how long the check took (commit 712d32c).</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 5 - 3/3 verify modes, right verdict each time</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>11 Dec 2026, 3:46 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2131385125510283339">@MoSobhy225830</a>, with three replies in the same thread</span>
     <b>format</b><span>Text posts. No video.</span>
@@ -144,10 +163,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>A check with three modes and honest exit codes is something a stranger can run, and a log that keeps its old anchors proves the code existed before the deadline.</span>
     <b>changed</b><span>The browser verify page shipped and is linked from the entries page and from this log (9a8062b, 716dcb9, 312e164, 8ba5cb9).</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 6 - one link, one file</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>12 Dec 2026, 10:14 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2131663927574704448">@MoSobhy225830</a>, caveat as a reply: <a href="https://x.com/MoSobhy225830/status/2131664372200067432">reply</a></span>
     <b>format</b><span>Text post. No video.</span>
@@ -155,10 +177,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>The shortest version of the check is a link plus a file, and the reply says plainly what that link cannot tell you: it carries the hash, not the time.</span>
     <b>changed</b><span>No code change since 10 Dec. What changed is the shape of the check a reader gets: a link that already knows the hash.</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 7 - the check was right and the answer was wrong</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>15 Dec 2026, 2:19 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2132631513472639179">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 45 seconds, subtitles burned in, no narration.</span>
@@ -168,10 +193,13 @@ async function sha256Hex(buf) {
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="332c5ee" data-kind="anchored">verify this file</a> <em class="vout" data-kind="anchored">not run: anchored hash</em></span>
         <b>video</b><span><a href="verify.html?file=video/day07.mp4&amp;hash=52e5bd03be64ba0362cf2f737f44c998e467acb49c2dd89cce129258bd16bd4a">check this video in the browser</a> - <a href="video/day07.mp4">the file</a> - sha256 <code>52e5bd03be64ba03...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 8 - pinned to a branch, not a commit</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>17 Dec 2026, 3:08 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2133549826465796360">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:23, subtitles burned in, no narration.</span>
@@ -181,10 +209,13 @@ async function sha256Hex(buf) {
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="332c5ee" data-kind="anchored">verify this file</a> <em class="vout" data-kind="anchored">not run: anchored hash</em></span>
         <b>video</b><span><a href="verify.html?file=video/day08.mp4&amp;hash=beb0b095ffb8d49ec97a122f8da1db17b25316e4d55d188e369ece2a084af0c6">check this video in the browser</a> - <a href="video/day08.mp4">the file</a> - sha256 <code>beb0b095ffb8d49e...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 9 - one command, every entry</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>19 Dec 2026, 12:02 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2134046643276419087">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:13, subtitles burned in, no narration.</span>
@@ -194,10 +225,13 @@ async function sha256Hex(buf) {
   <b>check</b><span><a href="#" class="vcheck" data-file="pitwall.mjs" data-commit="2cd2681" data-kind="published">verify this file</a> <em class="vout" data-kind="published">not run: publication hash</em></span>
         <b>video</b><span><a href="verify.html?file=video/day09.mp4&amp;hash=a81d6db4834fe2a1a1aa35a82408cad1e66cfb1138bef2c5227613ef1507dca4">check this video in the browser</a> - <a href="video/day09.mp4">the file</a> - sha256 <code>a81d6db4834fe2a1...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 10 - the check costs the reader nothing</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>19 Dec 2026, 2:53 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2134271014305485031">@MoSobhy225830</a></span>
     <b>format</b><span>Video, under two minutes, subtitles burned in, no narration.</span>
@@ -206,10 +240,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 0673ee0: the batch check in the verify page. It reads the same docs/pins.json the CLI uses, so the two cannot drift apart.</span>
   <b>check</b><span><a href="#" class="vcheck" data-file="docs/verify.html" data-commit="0673ee0" data-kind="published">verify this file</a> <em class="vout" data-kind="published">not run: publication hash</em></span>
     </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 11 - every claim carries its own check</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>20 Dec 2026, 11:43 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2134766850454282533">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:11, subtitles burned in, no narration.</span>
@@ -217,10 +254,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>Put the check next to the claim it belongs to. A proof that lives on another page is a proof the reader has to go looking for.</span>
     <b>changed</b><span>Commit 8f862e1: the per-entry check on this page and a files map in docs/pins.json. Days 1, 7 and 8 compare against the anchored hash; Days 9 and 10 against the hash recorded at publication, and the page labels which is which.</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 12 - the pin map has two runners</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>22 Dec 2026, 4:19 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2135379608371405066">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:12, subtitles burned in, no narration.</span>
@@ -228,10 +268,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>A proof you can only run by hand is a proof that stops being run. Put it where the work already happens, with an exit code a script can read.</span>
     <b>changed</b><span>Commit 3906099: verify-all checks the published file versions too, from the same docs/pins.json the page uses.</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 13 - what happens at four hundred entries</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>22 Dec 2026, 4:21 PM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2135380291552510355">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:11, subtitles burned in, no narration.</span>
@@ -239,10 +282,13 @@ async function sha256Hex(buf) {
     <b>takeaway</b><span>The chain is not what gets expensive as a log grows; one file fetch per entry is. Fix the fetches before worrying about the chain.</span>
     <b>changed</b><span>Commit a1493ba: checks run four at a time by default, --concurrency tunes it, and --bench N sizes a log before it exists.</span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 14 - what a cache costs you in truth</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>23 Dec 2026, 10:51 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2135659506189390117">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:11, subtitles burned in, no narration.</span>
@@ -251,10 +297,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit dfeba49: verify-all caches matched entries keyed by pin hash, --max-age sets how long a result counts (default 24h), --max-age 0 forces the full re-fetch.</span>
       <b>video</b><span><a href="verify.html?file=video/day14.mp4&amp;hash=a8355753ffce2ca1e3c55788e84f47fe37e6920556ef76699be38529ec9aeed0">check this video in the browser</a> - <a href="video/day14.mp4">the file</a> - sha256 <code>a8355753ffce2ca1...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 15 - the cache could lie</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>24 Dec 2026, 10:38 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136018772649545916">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
@@ -263,10 +312,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 4980730: the cache record now stores the URL and a hit needs both hash and URL to match; a moved pin misses on its own. Clean clone: 63.7 ms cold, 5.2 / 3.8 / 3.8 ms warm, 226.7 ms with one pin repinned.</span>
       <b>video</b><span><a href="verify.html?file=video/day15.mp4&amp;hash=cba8046f6f2b57d0eb8c791b5d1f6a16e140ef441558c14b673968630c0e1807">check this video in the browser</a> - <a href="video/day15.mp4">the file</a> - sha256 <code>cba8046f6f2b57d0...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 16 - the page could not say when it was checked</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>25 Dec 2026, 10:30 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136379097249095703">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
@@ -275,10 +327,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 1a52ca8: --report writes the run as JSON and the page reads it. Clean clone: 75.2 ms cold with the report, 2.8 / 2.9 / 2.2 ms warm, 4 match, 0 failed, 1 skipped.</span>
       <b>video</b><span><a href="verify.html?file=video/day16.mp4&amp;hash=c114d81e0d956ff394a7eaddfac1ee82739da028a8e51f10691f13df43929e96">check this video in the browser</a> - <a href="video/day16.mp4">the file</a> - sha256 <code>c114d81e0d956ff3...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 17 - the report now names its snapshot</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>26 Dec 2026, 8:11 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2136706369877065848">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:52, subtitles burned in, no narration.</span>
@@ -287,10 +342,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 7b978d2: the report records inputs.entries.sha256 and inputs.pins.sha256, and the page checks them against the files it is showing. Clean clone: 62.2 ms cold with the report, 3.7 / 4.9 / 3.1 ms warm.</span>
       <b>video</b><span><a href="verify.html?file=video/day17.mp4&amp;hash=8e3124a45e9b8c6a74e306da7ee63a82e9207bd4ab16161b02f661e3e43b668b">check this video in the browser</a> - <a href="video/day17.mp4">the file</a> - sha256 <code>8e3124a45e9b8c6a...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 18 - what "4 match" actually covers</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>27 Dec 2026, 9:11 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2137083914900644211">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -299,10 +357,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 87dfb66: the report records anchoredEntries, publishedFiles and skipped, and the page turns them into a coverage line. Clean clone: 92.3 ms cold with the report, 3.2 / 3.3 / 3.9 ms warm, browser check 184 ms.</span>
       <b>video</b><span><a href="verify.html?file=video/day18.mp4&amp;hash=a91128b8eb04e17548d79608c397056ee67d6d0c38aa264cd8592cf721f6ca86">check this video in the browser</a> - <a href="video/day18.mp4">the file</a> - sha256 <code>a91128b8eb04e175...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 19 - the evidence lived on X</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>28 Dec 2026, 8:18 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2137432867773022671">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -311,10 +372,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commits 15efad0, 8b52476 and cab6b61: the videos are in the repo, pinned, and checked. Coverage goes from 4 checks to 13. Days 1-6 and 10-13 have no stored video, because those files were lost with my scratch disk, and they stay notes.</span>
       <b>video</b><span><a href="verify.html?file=video/day19.mp4&amp;hash=2dadc359abe2f8b21bffcade5e326f621129c70e3d38e480d97f0cec6ee56af8">check this video in the browser</a> - <a href="video/day19.mp4">the file</a> - sha256 <code>2dadc359abe2f8b2...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 20 - one run was never a measurement</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>29 Dec 2026, 8:30 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2137798329907945684">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -323,10 +387,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 732dd40: --trials prints every run and the median, the report carries both, and the page labels it. Concurrency did not rescue it either: medians at 1, 4 and 16 in flight were 70.1, 126.2 and 108.9 ms, which is the same noise in a different order. Today's median: 59.1 ms over 5 trials, 13 match, 0 failed.</span>
       <b>video</b><span><a href="verify.html?file=video/day20.mp4&amp;hash=a4e93e07ba4702115495110b55225bfcd45882484446ae21a035da5b230987e5">check this video in the browser</a> - <a href="video/day20.mp4">the file</a> - sha256 <code>a4e93e07ba470211...</code></span>
 </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 21 - one click from the claim to the verdict</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>30 Dec 2026, 8:07 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2138154876588712059">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -335,10 +402,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 933c454: verify.html takes a <code>file</code> parameter, fetches it, hashes it and compares with the <code>hash</code> parameter; ten day blocks carry the link, one for each stored video.</span>
     <b>video</b><span><a href="verify.html?file=video/day21.mp4&amp;hash=7fc1137de5a38316d3e41ebc5b749546eab3c9a75f4c46591c9c7263860fa1af">check this video in the browser</a> - <a href="video/day21.mp4">the file</a> - sha256 <code>7fc1137de5a38316...</code></span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 22 - twenty seconds is the budget</h3>
+  <details class="fold">
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>31 Dec 2026, 8:19 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2138520401932321196">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -347,10 +417,13 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commits 5be1c0f and b8e6c1d: the header is generated from last-check.json plus a count of the page's own day blocks and video links, so every number in the line is machine-written; the lede it duplicated is gone.</span>
     <b>video</b><span><a href="verify.html?file=video/day22.mp4&amp;hash=2b8209ce3200fd286692cf8242ffa269686461cd0be1e81d077ce683a72dc57b">check this video in the browser</a> - <a href="video/day22.mp4">the file</a> - sha256 <code>2b8209ce3200fd28...</code></span>
   </div>
+  </details>
 </article>
 
 <article class="entry">
   <h3>Day 23 - the wall, measured</h3>
+  <details class="fold" open>
+  <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>31 Dec 2026, 8:31 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2138523442269852098">@MoSobhy225830</a></span>
     <b>format</b><span>Video, 1:50, subtitles burned in, no narration.</span>
@@ -360,6 +433,7 @@ async function sha256Hex(buf) {
     <b>note</b><span>This went out at 8:31 AM, twelve minutes after Day 22, because the devnet attempt ran through the morning and both pieces were ready at once. It should have been a second update on Day 22 rather than a new day number. The number is left as published, and from here the rule is one numbered day per calendar day: a second update on the same day is an update on that day's entry, not a new day.</span>
     <b>video</b><span><a href="verify.html?file=video/day23.mp4&amp;hash=538ce7f66abdea5e276bd6870037b613ce54ab699eb02d6f30a49b2b7b2d5781">check this video in the browser</a> - <a href="video/day23.mp4">the file</a> - sha256 <code>538ce7f66abdea5e...</code></span>
   </div>
+  </details>
 </article>
 
 <h2>What I studied before building</h2>
