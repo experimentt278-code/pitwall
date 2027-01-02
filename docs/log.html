@@ -73,9 +73,11 @@ async function sha256Hex(buf) {
     let cover = '';
     if (d.coverage) {
       const days = document.querySelectorAll('article.entry').length;
-      const checked = d.coverage.anchoredEntries + d.coverage.publishedFiles;
-      const notes = Math.max(0, days - checked);
-      cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + checked + ' are backed by a check in the report (' + d.coverage.anchoredEntries + (d.coverage.anchoredEntries === 1 ? ' anchored entry, ' : ' anchored entries, ') + d.coverage.publishedFiles + ' recorded file versions), and ' + notes + ' are notes with no artifact, so there is nothing to verify for those.';
+      const vids = document.querySelectorAll('a[href*="verify.html?file=video/"]').length;
+      const anchored = d.coverage.anchoredEntries;
+      const backed = Math.min(days, vids + anchored);
+      const notes = Math.max(0, days - backed);
+      cover = ' <b>Coverage:</b> this log has ' + days + ' days; ' + backed + ' are backed by a check (' + vids + (vids === 1 ? ' stored video' : ' stored videos') + ' and ' + anchored + (anchored === 1 ? ' anchored entry' : ' anchored entries') + '), and ' + notes + (notes === 1 ? ' is a note' : ' are notes') + ' with no artifact, so there is nothing to verify for those. The report also checks ' + Math.max(0, d.coverage.publishedFiles - vids) + ' recorded file versions of the tool itself, which are not days.';
     }
     const stateEl = document.getElementById('state');
     if (stateEl) {
