@@ -440,7 +440,7 @@ async function sha256Hex(buf) {
 
 <article class="entry">
   <h3>Day 24 - half the scroll, all of the record</h3>
-  <details class="fold" open>
+  <details class="fold">
   <summary>details</summary>
   <div class="meta">
     <b>posted</b><span>1 Jan 2027, 8:50 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2138890468683313182">@MoSobhy225830</a></span>
@@ -450,6 +450,21 @@ async function sha256Hex(buf) {
     <b>changed</b><span>Commit 9feb8a5: every entry wraps its meta block in a details element, the newest opens by default, and the summary is styled so the fold is obvious rather than hidden.</span>
     <b>note</b><span>Correction, added after posting: this entry quoted the median check time. A judge clicks the check once, cold, and what they experience is the first trial, not the median. On the run behind this video that first trial was 1,603 ms against a 742 ms median. The page now prints both, labelled: the cold first run beside the median.</span>
     <b>video</b><span><a href="verify.html?file=video/day24.mp4&amp;hash=7249ba541b92b1a4a795d82f135566d4fe263d7b945ef56e122b994fb8663831">check this video in the browser</a> - <a href="video/day24.mp4">the file</a> - sha256 <code>7249ba541b92b1a4...</code></span>
+  </div>
+  </details>
+</article>
+
+<article class="entry">
+  <h3>Day 25 - the coverage number counted the wrong unit</h3>
+  <details class="fold" open>
+  <summary>details</summary>
+  <div class="meta">
+    <b>posted</b><span>2 Jan 2027, 8:33 AM Cairo on X: <a href="https://x.com/MoSobhy225830/status/2139248698613997853">@MoSobhy225830</a></span>
+    <b>format</b><span>Video, 1:49, subtitles burned in, no narration.</span>
+    <b>shows</b><span>Day 18's coverage line said "18 of 24 days backed by a check". It was counting checks, and two of those checks are recorded versions of the tool itself, which are not days of anything. The page now counts days from its own entries, stored videos from their links, and states separately that the tool versions are a different thing: 24 days, 16 backed (15 stored videos and 1 anchored entry), 8 notes with no artifact.</span>
+    <b>takeaway</b><span>Every coverage mistake on this log has run in the same direction: making it look better covered than it was. The one thing that keeps catching them is writing the number out in words instead of a percentage, because a wrong sentence reads wrong and a wrong decimal does not.</span>
+    <b>changed</b><span>Commit 19eea17: coverage counts days, not checks, and names the two tool versions as separate. Nothing about which days are checkable changed; the claim got two days smaller.</span>
+    <b>video</b><span><a href="verify.html?file=video/day25.mp4&amp;hash=71da8658d0b9a89593f897333090bc18ba4445734f97cf5c97e8d8c28c813067">check this video in the browser</a> - <a href="video/day25.mp4">the file</a> - sha256 <code>71da8658d0b9a895...</code></span>
   </div>
   </details>
 </article>
@@ -492,7 +507,7 @@ sha256sum the file you have and compare it with sha256 in that JSON</pre>
 </main>
 <footer>
   One entry per builder for the Race Updates bounty. Each update is posted on X as it goes out, and this page carries the link and the date for each one.<br>
-  Days 1-24, last updated 1 Jan 2027, 8:50 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
+  Days 1-25, last updated 2 Jan 2027, 8:33 AM Cairo. If this line is older than the newest post on X, you are reading a cached copy - reload with ?v=2.
 </footer>
 
 <script>
